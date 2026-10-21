@@ -9,7 +9,7 @@ Tout reste sur votre ordinateur : aucune connexion internet, aucun compte.
 ## Installation
 
 1. Ouvrez la page **[Releases](../../releases)** du dépôt.
-2. Téléchargez **`Gestion-des-dossiers-1.19.0-installateur.exe`**.
+2. Téléchargez **`Gestion-des-dossiers-1.19.1-installateur.exe`**.
 3. Double-cliquez et suivez l'assistant.
 
 L'installation se fait **pour votre compte utilisateur : aucun droit administrateur
@@ -197,6 +197,11 @@ du 31 janvier, elle donne 28 février, 31 mars, 30 avril, 31 mai.
 appui, même depuis une date ou une heure. **Maj+Tab** revient en arrière. **Entrée** avance
 elle aussi de champ en champ au lieu d'enregistrer au milieu de la saisie ; dans le bloc
 *Remplissage rapide*, elle remplit le tableau. L'enregistrement se fait avec le bouton.
+
+**Le curseur clavier reste où il est.** Après avoir coché un rapport ou une tâche, choisi
+un filtre, un enfant ou une année, la tabulation reprend à l'endroit où vous étiez, sans
+repartir du haut de la page. En fermant une fenêtre de saisie, le curseur revient sur le
+bouton qui l'avait ouverte.
 
 **Une année tapée sur deux chiffres est complétée** : « 15 10 26 » devient le 15/10/2026
 dès qu'on quitte le champ. Une année manifestement fausse (« 202 ») est signalée sur le

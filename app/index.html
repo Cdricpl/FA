@@ -24,10 +24,10 @@
   --orange:#a8590b; --orange-f:#fdf3e8;
   --rouge:#b3312c; --rouge-f:#fbeae9;
   --gris:#636366; --gris-f:#f2eee9;
-  --violet:#6a4ba8; --violet-f:#efeaf8;
+  --violet:#6a4ba8;
   /* catégories d'intervenant : le rose de la porte pour Maman, distinct du
      prune des boutons */
-  --papa:#2f6db5; --maman:#d2426f; --maman-f:#fbe9ef;
+  --papa:#2f6db5; --maman:#d2426f;
   /* Encre posée sur un aplat de couleur (bouton plein, étiquette active).
      En thème clair les aplats sont sombres, en thème sombre ils sont clairs :
      le blanc ne convient pas aux deux. */
@@ -44,8 +44,8 @@
     --orange:#e8ac62; --orange-f:#33291a;
     --rouge:#ef8e87; --rouge-f:#341f1e;
     --gris:#aba6a9; --gris-f:#2c272a;
-    --violet:#b7a0e8; --violet-f:#272040;
-    --papa:#86b3e8; --maman:#f08fb0; --maman-f:#3a2029;
+    --violet:#b7a0e8;
+    --papa:#86b3e8; --maman:#f08fb0;
     --sur-aplat:#1a0f14;
   }
 }
@@ -165,7 +165,7 @@ select.tri-court{width:auto;margin-left:5px}
 /* ---------- Tableaux ----------
    En-têtes en casse normale : les capitales espacées sont une manie de
    tableau de bord, et se lisent moins vite. */
-.tableau-enveloppe{overflow-x:auto}
+.tableau-enveloppe{overflow-x:auto;position:relative}
 table{border-collapse:collapse;width:100%;font-size:14px}
 th{text-align:left;font-size:12.5px;font-weight:600;color:var(--doux);
   padding:7px 10px;border-bottom:1px solid var(--bord);white-space:nowrap}
@@ -317,12 +317,16 @@ label.champ>span{display:block;font-size:12.5px;color:var(--doux);margin-bottom:
    La liste reste en place quand on fait défiler le dossier : on ne la perd
    plus de vue en descendant dans les rencontres. */
 @media(min-width:1050px){
-  .grille.dv{grid-template-columns:380px minmax(0,1fr);align-items:start}
+  /* la liste se resserre sur un écran moyen, pour laisser la place au dossier */
+  .grille.dv{grid-template-columns:clamp(300px, 30%, 380px) minmax(0,1fr);align-items:start}
   .dv-liste{position:sticky;top:12px;max-height:calc(100vh - 24px);overflow-y:auto}
 }
 .dv-liste{padding:0}
 .tab-enfants{table-layout:fixed;width:100%}
-.tab-enfants th:nth-child(1){width:57%}
+/* La colonne d'état garde sa largeur : « Aucun DV futur » doit se lire en
+   entier, même liste resserrée. C'est le nom qui cède — en entier dans
+   l'info-bulle. */
+.tab-enfants th:nth-child(2){width:136px;white-space:normal;line-height:1.2}
 .tab-enfants td.num{font-size:13px}
 .tab-enfants th{position:sticky;top:0;background:var(--carte);z-index:1}
 .tab-enfants tbody tr{height:50px}
@@ -432,7 +436,10 @@ code{background:var(--gris-f);padding:1px 5px;border-radius:4px;font-size:12.5px
 /* ---------- Utilitaires de mise en page ---------- */
 /* Un intitulé que seul le lecteur d'écran entend : la colonne d'actions n'a
    pas de titre visible, mais elle en a besoin d'un. */
-.hors-ecran{position:absolute;width:1px;height:1px;padding:0;margin:-1px;
+/* Il reste dans le flux de sa cellule : posé en « absolu », il s'échappait du
+   cadre défilant du tableau et faisait déborder toute la page de 155 px sur
+   un portable 1366×768 à 125 %. */
+.hors-ecran{display:inline-block;width:1px;height:1px;padding:0;margin:-1px;vertical-align:top;
   overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .champ-recherche{max-width:240px}
 .centre{text-align:center}
@@ -952,18 +959,11 @@ function majEtatStockage(){
 
 const TRACES = {
   accueil:  '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1z"/>',
-  taches:   '<path d="M9 11.5l2.5 2.5L21 4.5"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>',
   enfants:  '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/>',
-  notifs:   '<path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>',
   rapports: '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/><path d="M10 9H8"/>',
   visites:  '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   reglages: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
-  dossier:  '<path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/>',
-  plus:     '<path d="M12 5v14"/><path d="M5 12h14"/>',
-  fleche:   '<path d="M9 18l6-6-6-6"/>',
   cadenas:  '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-  personne: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/>',
-  horloge:  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
 };
 function ic(nom, taille){
   const t = taille || 18;
@@ -1203,8 +1203,42 @@ let remonterEnHaut = false;   // vrai uniquement quand on change d'écran
 let positionPage = 0;
 window.addEventListener("scroll", () => { positionPage = window.scrollY; }, { passive:true });
 
+/* --- Le curseur clavier reste à sa place ---------------------------------
+   Chaque modification redessine l'écran : l'élément qui avait le curseur est
+   remplacé, et le curseur retombait en haut de la page — après avoir coché
+   un rapport, choisi un filtre ou un enfant, il fallait revenir chercher sa
+   place à chaque fois. On note de quel élément il s'agissait (son action et
+   ses identifiants) et on le retrouve dans le nouvel affichage. S'il a
+   disparu — une tâche cochée quitte la liste du jour — le curseur va à
+   l'élément qui a pris sa place. Les notes, qui s'ouvrent à la prise du
+   curseur, et la recherche, qui se gère seule, restent à part. */
+const ATTRS_FOCUS = ["data-action","data-id","data-vid","data-rid","data-f","data-type",
+                     "data-date","data-p","data-delta","data-source","data-nom"];
+const focusables = vue => [...vue.querySelectorAll('button, input, select, summary, [tabindex="0"]')]
+  .filter(x => !x.matches("[data-note]") && !x.closest(".plus .menu"));
+function memoFocus(el){
+  const a = el || document.activeElement;
+  const vue = document.getElementById("vue");
+  if(!a || a === document.body || !vue.contains(a) || a.matches("[data-note], #recherche")) return null;
+  const sel = ATTRS_FOCUS.filter(n => a.hasAttribute(n))
+    .map(n => "[" + n + '="' + CSS.escape(a.getAttribute(n)) + '"]').join("");
+  return { sel: sel ? a.tagName.toLowerCase() + sel : null, rang: focusables(vue).indexOf(a) };
+}
+function rendreFocus(m){
+  if(!m) return;
+  const vue = document.getElementById("vue");
+  let n = m.sel ? vue.querySelector(m.sel) : null;
+  if(!n && m.rang >= 0){ const l = focusables(vue); n = l[Math.min(m.rang, l.length - 1)]; }
+  if(!n) return;
+  // une commande rangée dans un menu « ⋯ » refermé : le curseur va au « ⋯ »
+  const menu = n.closest("details.plus");
+  if(menu && !menu.open && !n.matches("summary")) n = menu.querySelector("summary");
+  n.focus({ preventScroll:true });
+}
+
 function rendre(){
   const positionAvant = positionPage;
+  const curseur = memoFocus();
   const aReclamer = DB.enfants.filter(e => statutNotif(e).code === "rouge").length;
   const u = DB.parametres.utilisateur;
 
@@ -1239,6 +1273,7 @@ function rendre(){
   // ou une copie ancienne comme si c'étaient les dossiers du jour.
   document.getElementById("vue").innerHTML = FS.verrou ? vueReprise()
                                                        : (vues[onglet] || vueAccueil)();
+  rendreFocus(curseur);
   majEtatStockage();
   // Le repositionnement force un recalcul complet de la mise en page : on le
   // repousse après l'affichage, et on ne le fait que s'il est nécessaire.
@@ -1690,12 +1725,12 @@ function vueRapports(){
    12. VUE — Droits de visite
    ========================================================================= */
 
-/* --- Catégorie de l'intervenant : donne sa couleur et son pictogramme --- */
+/* --- Catégorie de l'intervenant : donne sa couleur --- */
 const CATEGORIES = {
-  papa:    { label:"Papa",    icone:"personne", classe:"papa"    },
-  maman:   { label:"Maman",   icone:"personne", classe:"maman"   },
-  fratrie: { label:"Fratrie", icone:"enfants",  classe:"fratrie" },
-  autre:   { label:"Autre",   icone:"personne", classe:"autre"   }
+  papa:    { label:"Papa",    classe:"papa"    },
+  maman:   { label:"Maman",   classe:"maman"   },
+  fratrie: { label:"Fratrie", classe:"fratrie" },
+  autre:   { label:"Autre",   classe:"autre"   }
 };
 function categorieParent(v){
   const t = (v.parent || "").toLowerCase();
@@ -1828,7 +1863,7 @@ function vueVisites(){
                   : p.jours != null ? ech(p.court.toLowerCase()) : "";
     return `<tr class="le${choisi && e.id === choisi.id ? " actif" : ""}"
         data-action="choisir-enfant" data-id="${e.id}" tabindex="0">
-      <td><span class="nom-enfant deux-lignes">${ech(nomComplet(e))}</span>
+      <td><span class="nom-enfant deux-lignes" title="${ech(nomComplet(e))}">${ech(nomComplet(e))}</span>
         <span class="pt doux deux-lignes" title="${ech(freq)}">${ech(freq || "fréquence à préciser")}</span></td>
       <td class="num"><span class="deux-lignes">${date}</span>
         <span class="pt doux deux-lignes">${dessous}</span></td>
@@ -2566,8 +2601,10 @@ function formReglages(){
    ========================================================================= */
 
 let soumission = null, annulation = null;
+let focusAvantModale = null;   // l'élément qui a ouvert la fenêtre
 
 function ouvrirModale(titre, corps, onValider, largeur, onAnnuler){
+  focusAvantModale = memoFocus();
   soumission = onValider;
   annulation = onAnnuler || null;
   document.getElementById("zone-modale").innerHTML = `
@@ -2656,8 +2693,12 @@ function clavierLineaire(form){
 function fermerModale(){
   const retour = annulation;
   soumission = null; annulation = null;
+  const avait = !!document.querySelector("#zone-modale .voile");
   document.getElementById("zone-modale").innerHTML = "";
   if(retour) retour();
+  // le curseur revient au bouton qui avait ouvert la fenêtre
+  if(avait) rendreFocus(focusAvantModale);
+  focusAvantModale = null;
 }
 const val = (f,n) => { const e = f.elements[n]; return e ? String(e.value).trim() : ""; };
 const coche = (f,n) => { const e = f.elements[n]; return !!(e && e.checked); };
