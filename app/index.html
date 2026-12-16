@@ -562,6 +562,55 @@ function decalerMois(iso, n){
 }
 const decalerAns = (iso, n) => decalerMois(iso, 12*n);
 function decalerJours(iso, n){ const d = parseISO(iso); d.setDate(d.getDate()+n); return dISO(d); }
+
+/* --- Schéma de récurrence ---------------------------------------------------
+   Un créneau = { semaine:1..4, jour, debut, fin }. « Semaine 2 » veut dire le
+   2e mercredi (ou 2e samedi…) du mois. Le jour suit la numérotation de
+   getDay() (0 = dimanche, 3 = mercredi) ; absent, c'est un mercredi : les
+   créneaux encodés avant la 1.22 n'ont pas de jour. */
+const MERCREDI = 3;
+const NOMS_JOURS = ["dimanche","lundi","mardi","mercredi","jeudi","vendredi","samedi"];
+const jourDe = c => Number.isInteger(c.jour) ? c.jour : MERCREDI;
+
+/** Le k-ième « jour » (0–6) du mois, ou null s'il n'existe pas ce mois-là. */
+function kiemeJour(annee, mois, jour, k){
+  const premier = new Date(annee, mois, 1).getDay();
+  const j = 1 + (jour - premier + 7) % 7 + 7 * (k - 1);
+  return j > new Date(annee, mois + 1, 0).getDate() ? null : dISO(new Date(annee, mois, j));
+}
+
+/** Les n prochaines rencontres d'un schéma, à partir de `depuis` (compris),
+    en sautant les dates de `deja` (rencontres déjà programmées). */
+function prochainesDuSchema(creneaux, depuis, n, deja){
+  const d0 = parseISO(depuis), l = [], vu = new Set();
+  if(!(creneaux || []).length) return l;
+  for(let i = 0; i < 36 && l.length < n * 3; i++) creneaux.forEach(c => {
+    const d = kiemeJour(d0.getFullYear(), d0.getMonth() + i, jourDe(c), c.semaine);
+    const cle = d + "|" + (c.debut || "");
+    if(!d || d < depuis || vu.has(cle) || (deja && deja.has(d))) return;
+    vu.add(cle);
+    l.push({ date:d, debut:c.debut || "", fin:c.fin || "" });
+  });
+  return l.sort((a,b) => a.date.localeCompare(b.date) || a.debut.localeCompare(b.debut)).slice(0, n);
+}
+
+/** Créneaux regroupés par jour et horaire : [{ jour, debut, fin, semaines:[1,3] }]. */
+function groupesCreneaux(creneaux){
+  const g = new Map();
+  (creneaux || []).forEach(c => {
+    const cle = jourDe(c) + "|" + (c.debut || "") + "|" + (c.fin || "");
+    if(!g.has(cle)) g.set(cle, { jour:jourDe(c), debut:c.debut || "", fin:c.fin || "", semaines:[] });
+    g.get(cle).semaines.push(c.semaine);
+  });
+  return [...g.values()].map(x => (x.semaines.sort(), x))
+    .sort((a,b) => ((a.jour + 6) % 7) - ((b.jour + 6) % 7) || a.debut.localeCompare(b.debut));
+}
+const groupesHorsMercredi = cr => groupesCreneaux((cr || []).filter(c => jourDe(c) !== MERCREDI));
+const listeSemaines = s => (s.length > 1 ? "sem. " : "semaine ") +
+  s.slice(0, -1).join(", ") + (s.length > 1 ? " et " : "") + s[s.length - 1];
+const texteGroupe = g => NOMS_JOURS[g.jour] + ", " + listeSemaines(g.semaines) + ", " +
+  (g.debut || "?") + "–" + (g.fin || "?");
+const resumeSchema = v => groupesCreneaux(v.creneaux).map(texteGroupe).join(" ; ");
 function pluriel(n, mot, plur){ return n + " " + (Math.abs(n) > 1 ? (plur || mot+"s") : mot); }
 
 /* =========================================================================
@@ -599,6 +648,7 @@ function normaliser(d){
     e.visites.forEach(v => {
       v.rencontres = Array.isArray(v.rencontres) ? v.rencontres : [];
       v.creneaux    = Array.isArray(v.creneaux)    ? v.creneaux    : [];
+      v.creneaux.forEach(c => { if(!(Number.isInteger(c.jour) && c.jour >= 0 && c.jour <= 6)) delete c.jour; });
       v.partageAvec = Array.isArray(v.partageAvec) ? v.partageAvec : [];
       v.sansEncadrement = !!v.sansEncadrement;
       v.rencontres.forEach(r => { if(!PRESENCES[r.presence]) r.presence = "prevue"; });
@@ -1946,8 +1996,9 @@ function vueVisites(){
       '">Supprimer ce droit de visite</button></div></details>';
     const lignesDroits = '<table class="tab-droits"><tbody>' + mesDroits.map(({e:o, v}) => {
       const cat = categorieParent(v);
-      const cr = (v.creneaux||[]).map(c =>
-        "semaine " + c.semaine + ", " + (c.debut || "?") + "–" + (c.fin || "?")).join(" ; ");
+      const cr = (v.creneaux||[]).filter(c => jourDe(c) === MERCREDI).map(c =>
+        "semaine " + c.semaine + ", " + (c.debut || "?") + "–" + (c.fin || "?"))
+        .concat(groupesHorsMercredi(v.creneaux).map(texteGroupe)).join(" ; ");
       const notes = [v.sansEncadrement ? "sans encadrement" : "",
         (v.partageAvec||[]).length ? "regroupé : " + libelleDroit(o, v) : ""].filter(Boolean).join(" · ");
       return `<tr>
@@ -2062,18 +2113,21 @@ function vueVisites(){
   </div>`;
 }
 
-/* Les quatre semaines du mois côte à côte, tous enfants confondus, et une
-   cinquième colonne pour les droits dont les créneaux ne sont pas encodés.
+/* Les quatre mercredis du mois côte à côte, tous enfants confondus, et une
+   cinquième colonne « Hors mercredi » : les créneaux des autres jours, puis
+   les droits dont les créneaux ne sont pas encodés.
    Un nom ouvre le dossier de l'enfant. */
 function vueSchema(droits){
   const semaines = [1,2,3,4].map(n => {
     const items = [];
     droits.forEach(({e,v}) => (v.creneaux||[]).forEach(c => {
-      if(c.semaine === n) items.push({ e, v, c });
+      if(c.semaine === n && jourDe(c) === MERCREDI) items.push({ e, v, c });
     }));
     items.sort((a,b) => String(a.c.debut||"").localeCompare(String(b.c.debut||"")));
     return { n, items };
   });
+  const autresJours = droits.map(({e,v}) => ({ e, v, g:groupesHorsMercredi(v.creneaux) }))
+    .filter(x => x.g.length);
   const sansSchema = droits.filter(({v}) => !(v.creneaux||[]).length);
 
   const entree = ({e, v, c}) => {
@@ -2084,18 +2138,25 @@ function vueSchema(droits){
       <span class="pt doux"><span class="puce ${CATEGORIES[cat].classe}"></span>${ech(libelleParent(v))}</span>
     </li>`;
   };
+  const nom = (e, v) => '<button class="lien-nom" data-action="choisir-enfant" data-id="' + e.id + '">' +
+    ech(libelleDroit(e, v)) + "</button>";
   const colonnes = semaines.map(({n, items}) => `<section class="sem">
-      <h3>Semaine ${n}</h3>
+      <h3>Semaine ${n} <span class="doux" style="font-weight:400">· ${n === 1 ? "1er" : n + "e"} mercredi</span></h3>
       ${items.length ? '<ul class="sch">' + items.map(entree).join("") + "</ul>"
                      : '<p class="rien">—</p>'}
     </section>`).join("") +
     `<section class="sem hors">
-      <h3>Hors semaine</h3>
-      ${sansSchema.length ? '<ul class="sch">' + sansSchema.map(({e,v}) =>
-          '<li><button class="lien-nom" data-action="choisir-enfant" data-id="' + e.id + '">' +
-          ech(libelleDroit(e, v)) + "</button></li>").join("") + "</ul>" +
-          '<p class="aide">Selon un calendrier spécifique : les créneaux ne sont pas encodés.</p>'
-        : '<p class="rien">—</p>'}
+      <h3>Hors mercredi</h3>
+      ${autresJours.length ? '<ul class="sch">' + autresJours.map(({e,v,g}) =>
+          "<li>" + g.map(x => '<span class="sch-h">' + ech(NOMS_JOURS[x.jour].replace(/^./, m => m.toUpperCase()) +
+            ", " + listeSemaines(x.semaines)) + ' <span class="nowrap">' + ech((x.debut || "?") + "–" + (x.fin || "?")) +
+            "</span></span>").join("") +
+          nom(e, v) + '<span class="pt doux"><span class="puce ' + CATEGORIES[categorieParent(v)].classe +
+          '"></span>' + ech(libelleParent(v)) + "</span></li>").join("") + "</ul>" : ""}
+      ${sansSchema.length ? (autresJours.length ? '<p class="aide" style="margin:10px 0 2px">Sans créneau encodé :</p>' : "") +
+          '<ul class="sch">' + sansSchema.map(({e,v}) => "<li>" + nom(e, v) + "</li>").join("") + "</ul>" +
+          '<p class="aide">Selon un calendrier spécifique : les créneaux ne sont pas encodés.</p>' : ""}
+      ${autresJours.length || sansSchema.length ? "" : '<p class="rien">—</p>'}
     </section>`;
 
   return `<div class="carte">
@@ -2188,7 +2249,23 @@ function formVisite(e, v){
   const neuf = !v;
   v = v || { id:null, parent:"", frequence:"", creneaux:[], partageAvec:[],
              sansEncadrement:false };
-  const creneauDe = n => (v.creneaux||[]).find(c => c.semaine === n) || { debut:"", fin:"" };
+  const creneauDe = n => (v.creneaux||[]).find(c => c.semaine === n && jourDe(c) === MERCREDI) ||
+                         { debut:"", fin:"" };
+  /* Autres jours : une ligne par jour + horaire, avec les semaines cochées. */
+  const ORDRE_AUTRES = [1,2,4,5,6,0];  // lundi … dimanche, sans le mercredi
+  let nAutres = 0;
+  const ligneAutre = g => { const k = nAutres++; g = g || { jour:6, debut:"", fin:"", semaines:[] };
+    return `<tr class="autre-jour">
+      <td style="padding:5px 6px 5px 0"><select name="aj${k}" aria-label="Jour">${ORDRE_AUTRES.map(j =>
+        '<option value="' + j + '"' + (j === g.jour ? " selected" : "") + ">" + JOURS[(j + 6) % 7] +
+        "</option>").join("")}</select></td>
+      <td style="padding:5px 6px" class="nowrap">${[1,2,3,4].map(s =>
+        '<label class="pt" style="margin-right:6px" title="Semaine ' + s + '"><input type="checkbox" name="as' + k +
+        '_' + s + '"' + (g.semaines.includes(s) ? " checked" : "") + "> " + s + "</label>").join("")}</td>
+      <td style="padding:5px 6px"><input type="time" name="ad${k}" value="${ech(g.debut)}" aria-label="Début"></td>
+      <td style="padding:5px 0"><input type="time" name="af${k}" value="${ech(g.fin)}" aria-label="Fin"></td>
+    </tr>`; };
+  const autres = groupesHorsMercredi(v.creneaux);
   const rangees = [1,2,3,4].map(n => `
     <tr><td style="padding:5px 8px 5px 0"><b>Semaine ${n}</b></td>
       <td style="padding:5px 6px"><input type="time" name="d${n}" value="${ech(creneauDe(n).debut)}"></td>
@@ -2219,10 +2296,19 @@ function formVisite(e, v){
       <div class="cases" id="zone-groupe"></div>
       <p class="aide">Pour une fratrie placée dans la même famille d'accueil : la rencontre
         n'est encodée qu'une fois et apparaît chez chacun.</p></label>
-    <label class="champ"><span>Schéma de récurrence dans le mois</span>
+    <label class="champ"><span>Schéma de récurrence : les mercredis du mois</span>
       <table style="width:100%;max-width:340px"><tbody>${rangees}</tbody></table>
-      <p class="aide">Laissez vide une semaine sans rencontre. Ces horaires alimentent le
-        schéma mensuel de l'onglet Droits de visite.</p></label>`;
+      <p class="aide">Semaine 1 = le 1er mercredi du mois, et ainsi de suite. Laissez vide une
+        semaine sans rencontre. Ces horaires alimentent le schéma mensuel de l'onglet Droits
+        de visite.</p></label>
+    <div class="champ"><span>Autres jours (hors mercredi)</span>
+      <table style="width:100%"><thead><tr><th style="font-size:11px">Jour</th>
+        <th style="font-size:11px">Semaines du mois</th><th style="font-size:11px">Début</th>
+        <th style="font-size:11px">Fin</th></tr></thead>
+        <tbody id="corps-autres">${(autres.length ? autres : [null]).map(ligneAutre).join("")}</tbody></table>
+      <button type="button" class="b mini" id="btn-autre-jour" style="margin-top:6px">+ un autre jour</button>
+      <p class="aide">Ex. samedi, semaines 1 et 3, de 10:00 à 12:00. Une ligne sans semaine cochée
+        est ignorée. Ces créneaux apparaissent dans la colonne « Hors mercredi ».</p></div>`;
   const dessinerGroupe = () => {
     const zone = document.getElementById("zone-groupe");
     if(!zone) return;
@@ -2244,6 +2330,19 @@ function formVisite(e, v){
       const deb = val(f,"d"+n), fin = val(f,"f"+n);
       if(deb || fin) creneaux.push({ semaine:n, debut:deb, fin:fin });
     });
+    for(let k = 0; f.elements["aj"+k]; k++){
+      const jour = Number(val(f,"aj"+k)), deb = val(f,"ad"+k), fin = val(f,"af"+k);
+      const sem = [1,2,3,4].filter(s => coche(f, "as" + k + "_" + s));
+      if(!sem.length && (deb || fin)){
+        alert("Autres jours : cochez au moins une semaine pour le " + NOMS_JOURS[jour] +
+              " (ex. 1 et 3), ou videz ses horaires.");
+        return false;
+      }
+      sem.forEach(s => {
+        if(!creneaux.some(c => c.semaine === s && jourDe(c) === jour && c.debut === deb))
+          creneaux.push({ semaine:s, jour, debut:deb, fin:fin });
+      });
+    }
     const partageAvec = Array.from(f.querySelectorAll('input[name="grp"]:checked'))
       .map(i => i.value).filter(id => id !== (c ? c.id : ""));
     const d = { parent:val(f,"parent"), frequence:val(f,"frequence"), creneaux, partageAvec,
@@ -2258,6 +2357,11 @@ function formVisite(e, v){
   if(form.elements.enfantId) form.elements.enfantId.addEventListener("change", dessinerGroupe);
   form.querySelectorAll("[data-choix]").forEach(b =>
     b.addEventListener("click", () => { form.elements.parent.value = b.dataset.choix; }));
+  document.getElementById("btn-autre-jour").addEventListener("click", () => {
+    const tb = document.getElementById("corps-autres");
+    tb.insertAdjacentHTML("beforeend", ligneAutre());
+    tb.lastElementChild.querySelector("select").focus();
+  });
 }
 
 function formRencontre(e, v, r){
@@ -2309,6 +2413,13 @@ function formRencontre(e, v, r){
 /** Programmer plusieurs rencontres d'un coup, à la main ou par répétition. */
 function formRencontresMultiples(e, v){
   const heures = (v && (v.creneaux || [])[0]) || { debut:"", fin:"" };
+  const aSchema = w => !!(w && (w.creneaux || []).length);
+  /* La série reprend après la dernière rencontre déjà programmée (si elle est
+     à venir), sinon aujourd'hui. */
+  const departPour = w => {
+    const futures = ((w && w.rencontres) || []).map(r => r.date).filter(d => estISO(d) && d >= aujourdHui()).sort();
+    return futures.length ? decalerJours(futures[futures.length - 1], 1) : aujourdHui();
+  };
 
   const ligne = i => `<tr>
       <td style="padding:4px 8px 4px 0;color:var(--doux);font-size:12.5px">${i+1}.</td>
@@ -2329,22 +2440,25 @@ function formRencontresMultiples(e, v){
     <div class="encadre">
       <div class="titre">Remplissage rapide</div>
       <div class="ligne c3" style="margin-top:8px">
-        <label class="champ" style="margin:0"><span>Première rencontre</span>
-          <input type="date" name="depart" value="${ech(aujourdHui())}"></label>
+        <label class="champ" style="margin:0"><span>À partir du</span>
+          <input type="date" name="depart" value="${ech(aSchema(v) ? departPour(v) : aujourdHui())}"></label>
         <label class="champ" style="margin:0"><span>Puis</span>
           <select name="rythme">
+            <option value="schema"${aSchema(v) ? " selected" : ""}>selon le schéma</option>
             <option value="7">toutes les semaines</option>
             <option value="14">toutes les 2 semaines</option>
-            <option value="mois" selected>tous les mois</option>
+            <option value="mois"${aSchema(v) ? "" : " selected"}>tous les mois</option>
             <option value="0">même jour, à ajuster</option>
           </select></label>
         <label class="champ" style="margin:0"><span>Combien</span>
-          <select name="combien">${[2,3,4,5,6,8,10,12].map(n =>
-            '<option value="' + n + '"' + (n === 6 ? " selected" : "") + ">" + n +
+          <select name="combien">${[2,3,4,5,6,8,10,12,15,20,24].map(n =>
+            '<option value="' + n + '"' + (n === (aSchema(v) ? 12 : 6) ? " selected" : "") + ">" + n +
             " rencontres</option>").join("")}</select></label>
       </div>
       <button type="button" class="b" id="btn-remplir" style="margin-top:10px">Remplir le tableau</button>
-      <p class="aide">Les dates proposées sont modifiables une par une juste en dessous.</p>
+      <p class="aide" id="aide-remplir">${aSchema(v)
+        ? "Tableau rempli selon le schéma : " + ech(resumeSchema(v)) + ". Les dates déjà programmées sont sautées."
+        : "Les dates proposées sont modifiables une par une juste en dessous."}</p>
     </div>
 
     <label class="champ"><span>Dates des rencontres</span>
@@ -2396,21 +2510,64 @@ function formRencontresMultiples(e, v){
   });
 
   /* --- remplissage automatique du tableau --- */
-  document.getElementById("btn-remplir").addEventListener("click", () => {
+  const cible = () => {
+    if(e && v) return v;
+    const [ie, iv] = String(val(form,"cible")).split("|");
+    const x = enfantParId(ie);
+    return x && (x.visites||[]).find(w => w.id === iv);
+  };
+  const remplir = () => {
     const depart = val(form,"depart");
     if(!estISO(depart)){ alert("Indiquez la date de la première rencontre."); return; }
     const rythme = val(form,"rythme");
     const combien = Number(val(form,"combien")) || 6;
     const tb = document.getElementById("corps-dates");
-    while(tb.children.length < combien) tb.insertAdjacentHTML("beforeend", ligne(tb.children.length));
-    // Chaque date est comptée depuis la première, pas depuis la précédente :
-    // une série mensuelle partie du 31 retombait au 28 après février, et y
-    // restait (31/01, 28/02, 28/03, 28/04…).
-    for(let i = 0; i < combien; i++){
-      form.elements["dt"+i].value =
+    let dates;
+    if(rythme === "schema"){
+      const w = cible();
+      if(!aSchema(w)){
+        alert(w ? "Ce droit de visite n'a pas de schéma de récurrence encodé. Choisissez un autre rythme, " +
+                  "ou encodez le schéma via « Modifier ce droit de visite »."
+                : "Choisissez d'abord le droit de visite concerné.");
+        return;
+      }
+      dates = prochainesDuSchema(w.creneaux, depart, combien,
+                                 new Set((w.rencontres || []).map(r => r.date)));
+    } else {
+      // Chaque date est comptée depuis la première, pas depuis la précédente :
+      // une série mensuelle partie du 31 retombait au 28 après février, et y
+      // restait (31/01, 28/02, 28/03, 28/04…).
+      dates = Array.from({ length:combien }, (_, i) => ({ date:
         rythme === "mois" ? decalerMois(depart, i) :
-        rythme === "0"    ? depart : decalerJours(depart, i * Number(rythme));
+        rythme === "0"    ? depart : decalerJours(depart, i * Number(rythme)) }));
     }
+    while(tb.children.length < dates.length) tb.insertAdjacentHTML("beforeend", ligne(tb.children.length));
+    // Les lignes en trop sont vidées : un remplissage plus court ne doit pas
+    // laisser les dates du précédent, qui seraient programmées en plus.
+    for(let i = 0; champDate(i); i++){
+      const o = dates[i];
+      champDate(i).value = o ? o.date : "";
+      if(o && o.debut !== undefined){ form.elements["db"+i].value = o.debut; form.elements["fn"+i].value = o.fin; }
+    }
+  };
+  const champDate = i => form.elements["dt"+i];
+  document.getElementById("btn-remplir").addEventListener("click", remplir);
+
+  /* Avec un schéma, le tableau est rempli d'office : il n'y a plus qu'à relire. */
+  if(aSchema(v)) remplir();
+  if(form.elements.cible) form.elements.cible.addEventListener("change", () => {
+    const w = cible(), aide = document.getElementById("aide-remplir");
+    if(!aSchema(w)){
+      if(val(form,"rythme") === "schema") form.elements.rythme.value = "mois";
+      aide.textContent = "Les dates proposées sont modifiables une par une juste en dessous.";
+      return;
+    }
+    form.elements.rythme.value = "schema";
+    form.elements.depart.value = departPour(w);
+    form.elements.combien.value = "12";
+    aide.textContent = "Tableau rempli selon le schéma : " + resumeSchema(w) +
+                       ". Les dates déjà programmées sont sautées.";
+    remplir();
   });
 }
 

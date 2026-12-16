@@ -9,7 +9,7 @@ Tout reste sur votre ordinateur : aucune connexion internet, aucun compte.
 ## Installation
 
 1. Ouvrez la page **[Releases](../../releases)** du dépôt.
-2. Téléchargez **`Gestion-des-dossiers-1.21.0-installateur.exe`**.
+2. Téléchargez **`Gestion-des-dossiers-1.22.0-installateur.exe`**.
 3. Double-cliquez et suivez l'assistant.
 
 L'installation se fait **pour votre compte utilisateur : aucun droit administrateur
@@ -188,16 +188,30 @@ reste affiché ; du passé, les dix dernières rencontres, le reste sur demande.
 
 #### Schéma de récurrence
 
-Les quatre semaines du mois côte à côte, tous enfants confondus : l'horaire, l'enfant,
+Les quatre mercredis du mois côte à côte, tous enfants confondus : l'horaire, l'enfant,
 et l'intervenant avec un point de couleur — Papa en bleu, Maman en rose, Fratrie en
-violet. Une cinquième colonne, **Hors semaine**, rassemble les droits de visite dont les
-créneaux ne sont pas encodés. **Un clic sur un nom ouvre son dossier.**
+violet. **Semaine 1 = le 1er mercredi du mois**, semaine 2 = le 2e, etc. Une cinquième
+colonne, **Hors mercredi**, rassemble les créneaux des autres jours (« Samedi, sem. 2 et 4
+10:00–12:00 »), puis les droits de visite dont les créneaux ne sont pas encodés. **Un clic
+sur un nom ouvre son dossier.**
+
+**Encoder le schéma** (⋯ du droit de visite → *Modifier ce droit de visite*) : la grille
+des mercredis, semaine 1 à 4, avec début et fin. En dessous, **Autres jours (hors
+mercredi)** : choisissez le jour, cochez les semaines du mois (ex. 1 et 3) et l'horaire ;
+*+ un autre jour* ajoute une ligne. Un même droit peut mêler mercredis et autres jours.
 
 **Programmer plusieurs dates d'un coup** : le bouton *+ Plusieurs dates* ouvre un tableau de
-dates. Un remplissage rapide propose une série — toutes les semaines, toutes les deux
-semaines ou tous les mois — que vous corrigez ligne par ligne avant d'enregistrer. Les
-horaires sont repris du schéma de récurrence. Une série mensuelle garde son jour : partie
-du 31 janvier, elle donne 28 février, 31 mars, 30 avril, 31 mai.
+dates. **Si le droit de visite a un schéma, le tableau est déjà rempli** avec les
+**12 prochaines rencontres** selon ce schéma, chacune avec son horaire : pour « semaines 1
+et 3, 8h30–9h30 », les 1er et 3e mercredis de chaque mois. La série part d'aujourd'hui,
+ou du lendemain de la dernière rencontre déjà programmée, et saute les dates déjà
+encodées : il n'y a plus qu'à relire et enregistrer. Le nombre (*Combien*) et le point de
+départ se changent dans *Remplissage rapide*.
+
+Sans schéma, le remplissage rapide propose une série — toutes les semaines, toutes les
+deux semaines ou tous les mois — que vous corrigez ligne par ligne avant d'enregistrer.
+Une série mensuelle garde son jour : partie du 31 janvier, elle donne 28 février, 31
+mars, 30 avril, 31 mai.
 
 **Tout se tape au clavier.** Dans les formulaires, **Tab passe au champ suivant** — un seul
 appui, même depuis une date ou une heure. **Maj+Tab** revient en arrière. **Entrée** avance
