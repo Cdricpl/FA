@@ -9,7 +9,7 @@ Tout reste sur votre ordinateur : aucune connexion internet, aucun compte.
 ## Installation
 
 1. Ouvrez la page **[Releases](../../releases)** du dépôt.
-2. Téléchargez **`Gestion-des-dossiers-1.20.0-installateur.exe`**.
+2. Téléchargez **`Gestion-des-dossiers-1.21.0-installateur.exe`**.
 3. Double-cliquez et suivez l'assistant.
 
 L'installation se fait **pour votre compte utilisateur : aucun droit administrateur
@@ -202,7 +202,9 @@ du 31 janvier, elle donne 28 février, 31 mars, 30 avril, 31 mai.
 **Tout se tape au clavier.** Dans les formulaires, **Tab passe au champ suivant** — un seul
 appui, même depuis une date ou une heure. **Maj+Tab** revient en arrière. **Entrée** avance
 elle aussi de champ en champ au lieu d'enregistrer au milieu de la saisie ; dans le bloc
-*Remplissage rapide*, elle remplit le tableau. L'enregistrement se fait avec le bouton.
+*Remplissage rapide*, elle remplit le tableau. **Depuis le dernier champ**, Entrée
+enregistre, et Tab va droit au bouton *Enregistrer* (pas sur *Annuler*) : Tab puis Entrée
+enregistre aussi.
 
 **Raccourcis clavier**, rappelés dans le menu *Aller à* :
 

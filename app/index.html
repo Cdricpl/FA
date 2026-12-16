@@ -276,6 +276,9 @@ label.champ>span{display:block;font-size:12.5px;color:var(--doux);margin-bottom:
   justify-content:center;min-width:30px;height:27px;border:1px solid var(--bord-bouton);
   border-radius:var(--r);background:var(--carte);color:var(--texte);font-size:15px;line-height:1}
 .plus>summary::-webkit-details-marker{display:none}
+/* Fermé, le menu n'a aucune boîte. Le moteur se contente de le masquer en
+   lui gardant sa taille (170 × 123 px) : on ne dépend pas de ce détail. */
+.plus:not([open])>.menu{display:none}
 .plus>summary::marker{content:""}
 .plus>summary:hover{background:var(--fond)}
 .plus[open]>summary{background:var(--accent-doux)}
@@ -2688,7 +2691,24 @@ function clavierLineaire(form){
     const i = champs.indexOf(c);
     if(i < 0) return;
     const suivant = champs[i + (ev.shiftKey ? -1 : 1)];
-    if(!suivant) return;   // dernier champ : on laisse le navigateur faire
+    if(!suivant){
+      if(ev.shiftKey) return;
+      /* Dernier champ. Un champ date cache un bouton « calendrier » qui prend
+         lui aussi une tabulation : depuis la dernière date de la fenêtre, la
+         première tabulation semblait ne rien faire, et Entrée ouvrait le
+         calendrier au lieu d'enregistrer. Tab va donc droit à l'élément qui
+         suit dans la fenêtre, et Entrée enregistre. */
+      ev.preventDefault();
+      if(ev.key === "Enter"){ form.requestSubmit(); return; }
+      const tous = [...form.querySelectorAll('input, select, textarea, button, [tabindex="0"]')]
+        .filter(n => !n.disabled && n.type !== "hidden" && n.offsetParent !== null);
+      let apres = tous[tous.indexOf(c) + 1];
+      // vers le pied de la fenêtre : « Enregistrer », pas « Annuler » qui le
+      // précède — sinon le réflexe Tab puis Entrée annulait toute la saisie
+      if(apres && apres.closest(".pied")) apres = form.querySelector('.pied button[type="submit"]') || apres;
+      if(apres) apres.focus();
+      return;
+    }
     ev.preventDefault();
     suivant.focus();
     if(/^(text|search|number)$/.test(suivant.type)) suivant.select();
