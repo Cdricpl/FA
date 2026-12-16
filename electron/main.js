@@ -181,6 +181,7 @@ function creerFenetre(){
 }
 
 function construireMenu(){
+  const envoyer = action => fenetre && fenetre.webContents.send("menu", action);
   const modele = [
     { label:"Fichier", submenu:[
       { label:"Ouvrir le dossier de données", click: () => shell.openPath(dossierDonnees()) },
@@ -196,6 +197,16 @@ function construireMenu(){
         click: () => fenetre && fenetre.webContents.send("menu", "reglages") },
       { type:"separator" },
       { role:"quit", label:"Quitter" }
+    ]},
+    // Les raccourcis clavier, affichés à côté de chaque commande : on les
+    // découvre en ouvrant le menu, sans avoir à les connaître d'avance.
+    { label:"Aller à", submenu:[
+      { label:"Accueil",          accelerator:"CmdOrCtrl+1", click: () => envoyer("aller-accueil") },
+      { label:"Enfants",          accelerator:"CmdOrCtrl+2", click: () => envoyer("aller-enfants") },
+      { label:"Rapports",         accelerator:"CmdOrCtrl+3", click: () => envoyer("aller-rapports") },
+      { label:"Droits de visite", accelerator:"CmdOrCtrl+4", click: () => envoyer("aller-visites") },
+      { type:"separator" },
+      { label:"Rechercher un enfant", accelerator:"CmdOrCtrl+F", click: () => envoyer("rechercher") }
     ]},
     { label:"Édition", submenu:[
       { role:"undo", label:"Annuler" }, { role:"redo", label:"Rétablir" },

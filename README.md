@@ -9,7 +9,7 @@ Tout reste sur votre ordinateur : aucune connexion internet, aucun compte.
 ## Installation
 
 1. Ouvrez la page **[Releases](../../releases)** du dépôt.
-2. Téléchargez **`Gestion-des-dossiers-1.19.1-installateur.exe`**.
+2. Téléchargez **`Gestion-des-dossiers-1.20.0-installateur.exe`**.
 3. Double-cliquez et suivez l'assistant.
 
 L'installation se fait **pour votre compte utilisateur : aucun droit administrateur
@@ -48,10 +48,16 @@ juste au-dessus de ce qu'il filtre.
 ### Accueil
 **Tout tient sur un écran, sans avoir à faire défiler.** Le titre est **la date du jour**.
 En dessous, une barre de quatre chiffres — rapports à préparer, tâches à faire,
-notifications à réclamer, rencontres à venir ; un chiffre en rouge signale un retard,
-un clic mène à l'écran concerné. Puis trois panneaux : les **tâches du jour**, les
-**rapports à rendre** — avec leur retard éventuel et la case à cocher quand c'est envoyé —
-et les **rencontres à venir**. Chaque panneau s'arrête à quatre lignes.
+notifications à réclamer, rencontres à venir ; un chiffre en rouge signale un retard.
+**Un clic ouvre l'écran déjà filtré sur ce que le chiffre annonce** : « 8 notifications à
+réclamer » ouvre l'onglet Enfants sur ces huit dossiers seulement. Puis trois panneaux :
+les **tâches du jour**, les **rapports à rendre** — avec leur retard éventuel et la case
+à cocher quand c'est envoyé — et les **rencontres à venir**. Chaque panneau s'arrête à
+quatre lignes.
+
+Dans les rencontres à venir, **un clic sur un nom ouvre le dossier de l'enfant** dans les
+droits de visite. La ligne « *2 rencontres passées sans compte rendu* », quand il y en a,
+mène directement aux dossiers à compléter.
 
 **La to do vit ici.** Repliée, elle ne montre que le jour même : ce qui est en retard,
 pour aujourd'hui ou pour demain. Le lien **Voir toutes mes tâches** — ou le chiffre
@@ -197,6 +203,13 @@ du 31 janvier, elle donne 28 février, 31 mars, 30 avril, 31 mai.
 appui, même depuis une date ou une heure. **Maj+Tab** revient en arrière. **Entrée** avance
 elle aussi de champ en champ au lieu d'enregistrer au milieu de la saisie ; dans le bloc
 *Remplissage rapide*, elle remplit le tableau. L'enregistrement se fait avec le bouton.
+
+**Raccourcis clavier**, rappelés dans le menu *Aller à* :
+
+| | |
+|---|---|
+| **Ctrl+1** à **Ctrl+4** | Accueil, Enfants, Rapports, Droits de visite |
+| **Ctrl+F** | rechercher un enfant : le champ de recherche de l'écran, ou celui de l'onglet Enfants depuis l'accueil et les rapports — on tape le nom aussitôt |
 
 **Le curseur clavier reste où il est.** Après avoir coché un rapport ou une tâche, choisi
 un filtre, un enfant ou une année, la tabulation reprend à l'endroit où vous étiez, sans
