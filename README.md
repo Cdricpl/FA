@@ -9,7 +9,7 @@ Tout reste sur votre ordinateur : aucune connexion internet, aucun compte.
 ## Installation
 
 1. Ouvrez la page **[Releases](../../releases)** du dépôt.
-2. Téléchargez **`Gestion-des-dossiers-1.23.0-installateur.exe`**.
+2. Téléchargez **`Gestion-des-dossiers-1.24.0-installateur.exe`**.
 3. Double-cliquez et suivez l'assistant.
 
 L'installation se fait **pour votre compte utilisateur : aucun droit administrateur
@@ -27,18 +27,24 @@ directement, y compris depuis une clé USB.
 
 ## Les écrans
 
-L'ensemble reprend **les couleurs du logo du Service Familles d'Accueil** : le prune du
-mot « Service » pour les boutons, les liens, l'onglet actif et la carte mise en avant ;
-le jaune et l'orange du toit et du soleil pour réchauffer le fond et les ornements ; le
-gris de « Familles d'Accueil » pour les textes secondaires.
+L'ensemble reprend **les couleurs du logo du Service Familles d'Accueil**, sans trop de
+rose : le **prune profond** du sol pour les boutons et les liens, une **encre presque
+noire** pour l'onglet actif et la tuile principale, la **terre cuite** des murs pour la
+carte mise en avant, le **jaune du soleil** pour les icônes ; le gris de « Familles
+d'Accueil » pour les textes secondaires.
 
 **Le logo du programme** : une maison blanche au cœur jaune, sous le soleil orange, sur une
-tuile prune. On le retrouve dans la barre latérale, la barre des tâches, le menu Démarrer
+tuile prune foncé. On le retrouve dans la barre latérale, la barre des tâches, le menu Démarrer
 et le raccourci du bureau.
 
 Le style est celui d'un tableau de bord : des **cartes blanches arrondies** posées sur un
 fond à peine teinté, une **barre latérale en carte** dont l'onglet actif est une pastille
 prune, de **gros chiffres** et des **pastilles** (« 3 en retard », « 1 cette semaine »).
+
+**Chaque onglet commence par ses cartes de chiffres.** Sur *Enfants* et *Droits de
+visite*, elles servent aussi de filtre : un clic ne garde que ces dossiers (la carte
+devient foncée), un second clic les remet tous. Sur *Rapports*, elles font le bilan de
+l'année affichée : total, envoyés, en retard, à venir.
 
 Le **rouge**, l'**orange** et le **vert** sont réservés à l'état des dossiers — en
 retard, bientôt, en ordre — et n'apparaissent que là : une couleur qui attire l'œil veut
@@ -86,9 +92,10 @@ bloc. Une tâche peut être rattachée à un enfant. *Ne montrer que le jour mê
 **Un seul écran pour un dossier** : la fiche, la notification de prise en charge et les
 dates de rapport.
 
-Au-dessus du tableau, un **sélecteur** range les dossiers selon l'état de la
-notification, avec leur nombre : **Tous**, **À réclamer** (pas reçue, ou échéance
-dépassée), **À renouveler** (dans moins de 30 jours), **En ordre**, **Sans date**.
+Au-dessus du tableau, des **cartes de chiffres** rangent les dossiers selon l'état de la
+notification : **dossiers suivis**, **à réclamer** (pas reçue, ou échéance dépassée),
+**à renouveler** (dans moins de 30 jours), **en ordre** — avec une jauge — et, s'il y en
+a, **sans date**. Un clic sur une carte filtre le tableau.
 À côté : la recherche, le tri (par urgence ou par nom), *Imprimer* et
 **Nouvel enfant**.
 
@@ -156,7 +163,7 @@ En haut, deux vues au choix : **Par enfant** et **Schéma de récurrence**. À d
 
 #### Par enfant
 
-Sous le choix de vue, un **sélecteur** range chaque dossier selon la seule question qui
+Sous le choix de vue, des **cartes de chiffres** (qui filtrent la liste d'un clic) rangent chaque dossier selon la seule question qui
 compte — jusqu'à quand l'agenda est-il couvert :
 
 | | |

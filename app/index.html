@@ -13,12 +13,20 @@
      gris de « Familles d'Accueil » est celui des textes secondaires. Le
      rouge, l'orange et le vert restent réservés à l'état des dossiers : une
      couleur de la marque ne doit pas pouvoir passer pour une alerte. */
-  --fond:#f5f0ee; --carte:#ffffff; --texte:#241f24; --doux:#635d63; --bord:#ece4e2;
-  --accent:#9c1c5b; --accent-fonce:#5e0f37; --accent-clair:#c43a7c; --accent-doux:#f8e9f0;
-  --soleil:#f2a33a; --soleil-doux:#fff1dc;
-  --cote:#ffffff; --cote-actif:#9c1c5b; --cote-bord:#efe7e5;
+  /* Palette « maison » : le prune profond du sol pour les boutons et les
+     liens, l'encre presque noire pour l'onglet actif et la tuile principale,
+     la terre cuite des murs pour la carte mise en avant, le jaune du soleil
+     pour les icônes. Peu de rose : il reste dans le logo. */
+  --fond:#f6f2ee; --carte:#ffffff; --texte:#231e1f; --doux:#625b5a; --bord:#ece5df;
+  --accent:#86194b; --accent-fonce:#4f0e2d; --accent-clair:#a3285f; --accent-doux:#f5ede7;
+  --soleil:#f2a33a; --soleil-doux:#fff0d9;
+  --brique:#b4471a; --brique-doux:#fbe9dd;
+  --encre:#2b1f22;
+  /* bouton plein : prune profond en clair, sable en sombre */
+  --plein:#86194b;
+  --cote:#ffffff; --cote-actif:#2b1f22; --cote-bord:#eee6e0;
   /* fond des cases à l'intérieur d'une carte */
-  --creux:#f7f2f1;
+  --creux:#f7f2ee;
   /* bord d'un champ de saisie : 3:1 au moins, sinon on ne voit pas où taper */
   --bord-champ:#8f8a84; --bord-bouton:#e0d6d3;
   --vert:#1c7a4b; --vert-f:#e4f3ea;
@@ -37,18 +45,21 @@
   --sur-aplat:#ffffff;
   /* Les cartes mises en avant (prune, prune profond) gardent un texte blanc
      dans les deux thèmes. */
-  --sur-vedette:#ffffff; --sur-vedette-doux:rgba(255,255,255,.82);
+  --sur-vedette:#ffffff; --sur-vedette-doux:rgba(255,255,255,.9);
   --ombre:0 1px 2px rgba(70,25,45,.05), 0 6px 22px rgba(70,25,45,.06);
   --ombre-forte:0 2px 4px rgba(70,25,45,.06), 0 14px 34px rgba(70,25,45,.12);
   --r:10px; --r-carte:20px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --fond:#17131a; --carte:#221c23; --texte:#efe9ee; --doux:#b0a7ae; --bord:#352c35;
-    --accent:#ec8fbb; --accent-fonce:#5e0f37; --accent-clair:#c43a7c; --accent-doux:#3b2231;
-    --soleil:#f2b25c; --soleil-doux:#3a2c1a;
-    --cote:#211a22; --cote-actif:#ec8fbb; --cote-bord:#352c35;
-    --creux:#2a222b;
+    --fond:#171413; --carte:#221d1c; --texte:#f0ebe7; --doux:#b1a8a3; --bord:#362f2c;
+    --accent:#d9b1c4; --accent-fonce:#4f0e2d; --accent-clair:#a3285f; --accent-doux:#36282c;
+    --soleil:#f2b25c; --soleil-doux:#3a2d1b;
+    --brique:#f0a77c; --brique-doux:#3a2519;
+    --encre:#efe5d8;
+    --plein:#efe5d8;
+    --cote:#201b1a; --cote-actif:#efe5d8; --cote-bord:#362f2c;
+    --creux:#2a2422;
     --bord-champ:#7a7079; --bord-bouton:#463b46;
     --vert:#6ad39a; --vert-f:#17301f;
     --orange:#e8ac62; --orange-f:#35291a;
@@ -69,7 +80,7 @@
    en bas à droite. Les cartes blanches s'en détachent sans bordure. */
 body{margin:0;background:var(--fond);color:var(--texte);
   background-image:radial-gradient(1100px 600px at 0% 0%, var(--soleil-doux), transparent 60%),
-                   radial-gradient(900px 700px at 100% 100%, var(--accent-doux), transparent 60%);
+                   radial-gradient(900px 700px at 100% 100%, var(--brique-doux), transparent 60%);
   background-attachment:fixed;
   font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
   font-variant-numeric:tabular-nums}
@@ -89,7 +100,7 @@ svg{flex:none}
    son nom, puis le service en prune et la fonction. */
 .marque{padding:0 6px 20px}
 .marque-haut{display:flex;align-items:center;gap:11px;margin-bottom:10px}
-.marque .logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 5px 10px rgba(156,28,91,.28))}
+.marque .logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 5px 10px rgba(70,30,20,.22))}
 .marque .service{display:block;font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.01em}
 .marque .nom{display:block;font-weight:700;font-size:16px;color:var(--texte);line-height:1.15}
 .marque .role{display:block;font-size:12px;color:var(--doux)}
@@ -98,10 +109,10 @@ svg{flex:none}
   background:none;border:0;color:var(--texte);font:inherit;font-size:14px;
   padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .15s}
 .cote nav button svg{color:var(--doux)}
-.cote nav button:hover{background:var(--accent-doux)}
+.cote nav button:hover{background:var(--creux)}
 .cote nav button.actif{background:var(--cote-actif);font-weight:600;color:var(--sur-aplat);
-  box-shadow:0 6px 16px rgba(156,28,91,.25)}
-.cote nav button.actif svg{color:var(--sur-aplat)}
+  box-shadow:0 6px 16px rgba(40,25,20,.22)}
+.cote nav button.actif svg{color:var(--soleil)}
 .cote nav .compte{margin-left:auto;background:var(--rouge);color:var(--sur-aplat);font-size:11px;
   font-weight:700;min-width:20px;padding:0 6px;line-height:20px;text-align:center;border-radius:10px}
 .cote nav button.actif .compte{background:var(--sur-aplat);color:var(--cote-actif)}
@@ -123,7 +134,7 @@ svg{flex:none}
 .utilisateur{display:flex;align-items:center;gap:10px}
 .utilisateur:empty{display:none}
 .avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
-  background:#9c1c5b;background-image:linear-gradient(135deg,var(--soleil),var(--accent-clair) 55%,var(--accent-fonce));
+  background:#a5401a;background-image:linear-gradient(135deg,#f2a33a,#c4561f 55%,#8f3412);
   color:#fff;font-weight:700;font-size:14px;box-shadow:0 0 0 3px var(--carte), var(--ombre)}
 .utilisateur .qui{display:flex;flex-direction:column;line-height:1.25}
 .utilisateur .qui b{font-size:14px}
@@ -181,17 +192,21 @@ main{padding:10px 28px 28px;flex:1}
   background:var(--carte);border:1px solid transparent;border-radius:16px;box-shadow:var(--ombre);
   padding:12px 16px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-width:0;
   transition:transform .15s, box-shadow .15s}
-.tuile:hover{transform:translateY(-1px);box-shadow:var(--ombre-forte)}
-.tuile.actif{background:#9c1c5b;background-image:linear-gradient(135deg,#c43a7c,#9c1c5b 60%);
+.tuile:not(.statique):hover{transform:translateY(-1px);box-shadow:var(--ombre-forte)}
+.tuile.statique{cursor:default}
+.tuile:has(.bulle){padding-right:60px}
+.tuile.actif{background:#2b1f22;background-image:linear-gradient(135deg,#43312f,#1e1517);
   color:var(--sur-vedette)}
 .tuile.actif .n,.tuile.actif .t{color:var(--sur-vedette)}
+.tuile.actif .n.zero{color:rgba(255,255,255,.85)}
 .tuile .n{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .tuile .n.rouge{color:var(--rouge)} .tuile .n.orange{color:var(--orange)}
 .tuile .n.zero{color:var(--doux);font-weight:500}
 .tuile .t{font-size:13px;color:var(--doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 /* sur l'accueil : une icône dans une bulle et une pastille d'état */
 .tuile .bulle{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;
-  display:grid;place-items:center;background:var(--accent-doux);color:var(--accent)}
+  display:grid;place-items:center;background:var(--soleil-doux);color:var(--brique)}
+.tuile.actif .bulle{background:rgba(255,255,255,.12);color:var(--soleil)}
 .tuile .pastille{margin-top:6px}
 
 /* Pastille : un mot court sur fond teinté. */
@@ -210,11 +225,12 @@ main{padding:10px 28px 28px;flex:1}
   cursor:pointer;transition:transform .15s, box-shadow .15s}
 .action-rapide:hover{transform:translateY(-2px);box-shadow:var(--ombre-forte)}
 .action-rapide .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
-  background:var(--accent-doux);color:var(--accent)}
-.action-rapide.pleine{background:#2a1520;background-image:linear-gradient(135deg,#3d1a2d,#1f1218);color:#fff}
-.action-rapide.pleine .ic{background:var(--soleil);color:#2a1520}
+  background:var(--soleil-doux);color:var(--brique)}
+.action-rapide.pleine{background:#2b1f22;background-image:linear-gradient(135deg,#43312f,#1e1517);color:#fff}
+.action-rapide.pleine .ic{background:var(--soleil);color:#2b1f22}
 @media (prefers-color-scheme: dark){
-  .action-rapide.pleine{background:#8e1953;background-image:linear-gradient(135deg,#b02a6b,#5e0f37)}
+  .tuile.actif{box-shadow:0 0 0 2px var(--soleil), var(--ombre)}
+  .action-rapide.pleine{background:#3a2c2a;background-image:linear-gradient(135deg,#4d3a35,#2e2321);box-shadow:0 0 0 1px #5a4640}
 }
 /* Jauge : la part des dossiers en ordre. */
 .jauge{display:block;width:100%;height:6px;border-radius:3px;background:var(--creux);margin-top:8px;overflow:hidden}
@@ -225,8 +241,8 @@ button.rond{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid 
 button.rond:hover{background:var(--texte);color:var(--carte);border-color:var(--texte)}
 /* La carte prune des rencontres : couleurs fixes, les mêmes dans les deux
    thèmes, et un texte toujours blanc. */
-.carte.vedette{position:relative;overflow:hidden;background-color:#8e1953;
-  background-image:linear-gradient(150deg,#b02a6b 0%,#8e1953 45%,#5e0f37 100%);color:var(--sur-vedette)}
+.carte.vedette{position:relative;overflow:hidden;background-color:#a0401a;
+  background-image:linear-gradient(150deg,#bd501c 0%,#a0401a 45%,#6e2a12 100%);color:var(--sur-vedette)}
 .vedette-deco{position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
   background:radial-gradient(circle at 35% 35%, rgba(242,163,58,.55), rgba(242,163,58,0) 65%);pointer-events:none}
 .carte.vedette > *{position:relative}
@@ -235,9 +251,9 @@ button.rond:hover{background:var(--texte);color:var(--carte);border-color:var(--
 .carte.vedette .lien-nom,.carte.vedette .lien,.carte.vedette .rien{color:var(--sur-vedette)}
 .carte.vedette .pt,.carte.vedette .droite span{color:var(--sur-vedette-doux)}
 .carte.vedette .droite{color:var(--sur-vedette)}
-.carte.vedette button.rond{background:#fff;color:#8e1953;border-color:#fff}
-.carte.vedette button.rond:hover{background:var(--soleil);border-color:var(--soleil);color:#2a1520}
-.date-bloc{flex:none;width:44px;height:46px;border-radius:12px;background:#fff;color:#8e1953;
+.carte.vedette button.rond{background:#fff;color:#8f3412;border-color:#fff}
+.carte.vedette button.rond:hover{background:var(--soleil);border-color:var(--soleil);color:#2b1f22}
+.date-bloc{flex:none;width:44px;height:46px;border-radius:12px;background:#fff;color:#8f3412;
   display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1}
 .date-bloc b{font-size:17px}
 .carte.vedette .alerte-vedette{background:#fff4e5;color:#8a4706;border-radius:999px;padding:4px 12px;
@@ -310,8 +326,8 @@ button.b{display:inline-flex;align-items:center;gap:6px;background:var(--carte);
   border:1px solid var(--bord-bouton);border-radius:var(--r);padding:7px 14px;font:inherit;font-size:13.5px;
   font-weight:500;cursor:pointer;transition:background .15s, box-shadow .15s}
 button.b:hover{background:var(--creux)}
-button.b.primaire{background:var(--accent);border-color:var(--accent);color:var(--sur-aplat);font-weight:600;
-  box-shadow:0 4px 12px rgba(156,28,91,.22)}
+button.b.primaire{background:var(--plein);border-color:var(--plein);color:var(--sur-aplat);font-weight:600;
+  box-shadow:0 4px 12px rgba(80,20,45,.2)}
 button.b.primaire:hover{filter:brightness(1.08)}
 button.b.danger{color:var(--rouge)}
 button.b.danger:hover{background:var(--rouge-f)}
@@ -455,7 +471,7 @@ label.champ>span{display:block;font-size:12.5px;color:var(--doux);margin-bottom:
 .tab-enfants td{padding:5px 10px}
 .tab-enfants th{padding:8px 10px}
 .tab-enfants tr.le{cursor:pointer}
-.tab-enfants tr.le.actif,.tab-enfants tr.le.actif:hover{background:var(--accent-doux)}
+.tab-enfants tr.le.actif,.tab-enfants tr.le.actif:hover{background:var(--accent-doux);box-shadow:inset 3px 0 0 var(--accent)}
 .tab-enfants tr.le.actif .nom-enfant{color:var(--accent)}
 .tab-enfants tr.le:focus{outline:2px solid var(--accent);outline-offset:-2px}
 .lien-nom{background:none;border:0;padding:0;font:inherit;color:var(--accent);
@@ -1168,10 +1184,12 @@ function ic(nom, taille){
     signale quelque chose à faire (o.alerte : "rouge" ou "orange") ; un zéro
     reste discret. La phrase d'explication passe dans l'info-bulle. */
 function tuileCompte(o){
-  const attr = o.onglet ? ' data-onglet="' + o.onglet + '"' + (o.filtre ? ' data-filtre="' + o.filtre + '"' : "")
-                        : ' data-action="' + o.action + '" data-f="' + o.f + '"';
+  const balise = o.statique ? "div" : "button";
+  const attr = o.statique ? "" : o.onglet ? ' data-onglet="' + o.onglet + '"' + (o.filtre ? ' data-filtre="' + o.filtre + '"' : "")
+                        : ' data-action="' + o.action + '" data-f="' + o.f + '"' +
+                          ' aria-pressed="' + (o.actif ? "true" : "false") + '"';
   const couleur = !o.n ? " zero" : (o.alerte ? " " + o.alerte : "");
-  return '<button class="tuile' + (o.actif ? " actif" : "") + '" title="' +
+  return "<" + balise + ' class="tuile' + (o.actif ? " actif" : "") + (o.statique ? " statique" : "") + '" title="' +
     ech(o.titre + (o.sous ? " — " + o.sous : "")) + '"' + attr + ">" +
     (o.icone ? '<span class="bulle" aria-hidden="true">' + ic(o.icone, 19) + "</span>" : "") +
     '<span class="n' + couleur + '">' + o.n + "</span>" +
@@ -1179,7 +1197,7 @@ function tuileCompte(o){
     (o.pastille ? '<span class="pastille ' + (o.pastille[1] || "") + '">' + ech(o.pastille[0]) + "</span>" : "") +
     (o.jauge != null ? '<span class="jauge" aria-hidden="true"><i style="width:' +
       Math.round(Math.max(0, Math.min(1, o.jauge)) * 100) + '%"></i></span>' : "") +
-    "</button>";
+    "</" + balise + ">";
 }
 
 /** Sélecteur d'un seul tenant : « Tous 22 | En ordre 14 | À réclamer 7 ».
@@ -1791,17 +1809,24 @@ function vueEnfants(){
     </tr>`).join("");
 
   const incomplets = DB.enfants.filter(e => !estISO(e.notifFin) || !e.service || !estISO(e.naissance));
-  /* Tout ce qui agit sur le tableau se tient au-dessus de lui, dans le même
-     panneau : le filtre d'état, la recherche, le tri. Les quatre tuiles d'avant,
-     en haut de page, filtraient un tableau qu'elles ne touchaient pas. */
-  return `<div class="carte">
+  /* Les cartes de chiffres sont aussi le filtre du tableau, juste en dessous :
+     un clic ne garde que ces dossiers, un second clic les remet tous. */
+  const part = n => tout.length ? Math.round(100 * n / tout.length) + " % des dossiers" : "—";
+  const cartes = `<div class="tuiles">
+    ${tuileCompte({action:"filtre-notif", f:"tout", n:tout.length, icone:"enfants", actif:filtre === "tout",
+      titre:"dossiers suivis", pastille:[nb("gris") ? nb("gris") + " sans date" : "tous datés", ""]})}
+    ${tuileCompte({action:"filtre-notif", f:"attente", n:nb("rouge"), icone:"cloche", actif:filtre === "attente",
+      titre:"notifications à réclamer", alerte:"rouge", pastille:[part(nb("rouge")), nb("rouge") ? "rouge" : ""]})}
+    ${tuileCompte({action:"filtre-notif", f:"bientot", n:nb("orange"), icone:"horloge", actif:filtre === "bientot",
+      titre:"à renouveler bientôt", alerte:"orange", pastille:[part(nb("orange")), nb("orange") ? "orange" : ""]})}
+    ${tuileCompte({action:"filtre-notif", f:"recues", n:nb("vert"), icone:"coche", actif:filtre === "recues",
+      titre:"dossiers en ordre", pastille:[part(nb("vert")), "vert"],
+      jauge: tout.length ? nb("vert") / tout.length : null})}
+    ${nb("gris") ? tuileCompte({action:"filtre-notif", f:"sansdate", n:nb("gris"), icone:"rapports",
+      actif:filtre === "sansdate", titre:"sans date de notification", pastille:["à compléter", ""]}) : ""}
+  </div>`;
+  return cartes + `<div class="carte">
     <div class="barre">
-      ${selecteur("filtre-notif", filtre, [
-        ["tout", "Tous", tout.length],
-        ["attente", "À réclamer", nb("rouge")],
-        ["bientot", "À renouveler", nb("orange")],
-        ["recues", "En ordre", nb("vert")],
-        ["sansdate", "Sans date", nb("gris")]])}
       <input type="search" id="recherche" placeholder="Rechercher un nom…" class="champ-recherche"
              value="${ech(etat.recherche)}">
       <label class="nowrap pt doux">Trier par
@@ -1888,9 +1913,9 @@ function vueRapports(){
 
   const ligne = o => {
     const cls = o.etat === "envoye" ? "fait" : o.etat === "avant" ? "avant" : "";
-    const statut = o.etat === "envoye" ? '<span class="et vert">' + ech(o.texte) + "</span>"
-                 : o.etat === "retard" ? '<span class="et rouge">en retard</span>'
-                 : o.proche ? '<span class="et orange">' + ech(o.texte) + "</span>" : "";
+    const statut = o.etat === "envoye" ? '<span class="pastille vert">' + ech(o.texte) + "</span>"
+                 : o.etat === "retard" ? '<span class="pastille rouge">en retard</span>'
+                 : o.proche ? '<span class="pastille orange">' + ech(o.texte) + "</span>" : "";
     return `<tr class="${cls}">
       <td class="case"><input type="checkbox" data-action="rapport-envoye" data-id="${o.enfant.id}"
         data-type="${o.type}" data-date="${o.date}"${o.etat === "envoye" ? " checked" : ""}
@@ -1928,7 +1953,21 @@ function vueRapports(){
   const avant = nb("avant");
   const sansDate = DB.enfants.filter(e => !baseRapport(e));
 
-  return bandeau + `
+  /* Le bilan de l'année, en cartes : ce qui est fait, en retard, à venir. */
+  const aFaire = liste.length - avant;
+  const cartes = `<div class="tuiles">
+    ${tuileCompte({statique:true, n:liste.length, icone:"rapports", titre:"rapports en " + an,
+      pastille:[avant ? avant + " d'avant le suivi" : "tous suivis", ""]})}
+    ${tuileCompte({statique:true, n:nb("envoye"), icone:"coche", titre:nb("envoye") > 1 ? "envoyés" : "envoyé",
+      pastille:[aFaire ? Math.round(100 * nb("envoye") / aFaire) + " % de l'année" : "—", nb("envoye") ? "vert" : ""],
+      jauge: aFaire ? nb("envoye") / aFaire : null})}
+    ${tuileCompte({statique:true, n:nb("retard"), icone:"cloche", titre:"en retard", alerte:"rouge",
+      pastille:[nb("retard") ? "à envoyer d'urgence" : "aucun retard", nb("retard") ? "rouge" : "vert"]})}
+    ${tuileCompte({statique:true, n:nb("avenir"), icone:"horloge", titre:"à venir",
+      pastille:[liste.filter(o => o.etat === "avenir" && o.proche).length + " bientôt", ""]})}
+  </div>`;
+
+  return bandeau + cartes + `
   <div class="carte">
     <div class="barre">
       <div class="filtres" role="group" aria-label="Année">
@@ -1936,11 +1975,8 @@ function vueRapports(){
         <button class="actif" data-action="annee" data-delta="0" title="Revenir à l'année en cours">${an}</button>
         <button data-action="annee" data-delta="1">${an + 1} ›</button>
       </div>
-      <span class="bilan"><b>${pluriel(liste.length, "rapport")}</b> en ${an} :
-        <span class="et vert">${nb("envoye")} envoyé${nb("envoye") > 1 ? "s" : ""}</span>
-        · ${nb("retard") ? '<span class="et rouge">' + nb("retard") + " en retard</span>" : "0 en retard"}
-        · ${nb("avenir")} à venir${avant ? ' · <span class="doux">' + avant +
-          " d'avant le début du suivi</span>" : ""}</span>
+      <span class="bilan"><b>Calendrier ${an}</b>${avant ? ' · <span class="doux">' + avant +
+          " d'avant le début du suivi, en gris</span>" : ""}</span>
       <button class="b pousse" onclick="window.print()">Imprimer</button>
     </div>
     <div class="annee">
@@ -2064,14 +2100,21 @@ function vueVisites(){
     n + (v.rencontres||[]).filter(r => aCompleter(r)).length, 0);
   const nbAremplir = avecDroit.filter(e => aRemplirDe(e) > 0).length;
 
-  // les raccourcis d'état, juste au-dessus de la liste qu'ils filtrent
-  const filtresDossiers = `<div class="barre">
-      ${selecteur("filtre-dossier", fd, [
-        ["tout", "Tous", avecDroit.length],
-        ["sans", "Sans DV futur", nbEtat("rouge")],
-        ["proche", "Échéance proche", nbEtat("orange")],
-        ["ajour", "À jour", nbEtat("vert")],
-        ["aremplir", "À compléter", nbAremplir]])}
+  // les cartes d'état, juste au-dessus de la liste qu'elles filtrent
+  const filtresDossiers = `<div class="tuiles">
+      ${tuileCompte({action:"filtre-dossier", f:"tout", n:avecDroit.length, icone:"enfants", actif:fd === "tout",
+        titre:"enfants suivis", pastille:[pluriel(droits.length, "droit") + " en tout", ""]})}
+      ${tuileCompte({action:"filtre-dossier", f:"sans", n:nbEtat("rouge"), icone:"cloche", actif:fd === "sans",
+        titre:"sans DV futur", alerte:"rouge", pastille:[nbEtat("rouge") ? "à programmer" : "tous programmés", nbEtat("rouge") ? "rouge" : "vert"]})}
+      ${tuileCompte({action:"filtre-dossier", f:"proche", n:nbEtat("orange"), icone:"horloge", actif:fd === "proche",
+        titre:"échéance proche", alerte:"orange", pastille:[nbEtat("orange") ? "à prolonger" : "rien de proche", nbEtat("orange") ? "orange" : ""]})}
+      ${tuileCompte({action:"filtre-dossier", f:"ajour", n:nbEtat("vert"), icone:"visites", actif:fd === "ajour",
+        titre:"agendas à jour", pastille:[avecDroit.length ? Math.round(100 * nbEtat("vert") / avecDroit.length) + " %" : "—", "vert"],
+        jauge: avecDroit.length ? nbEtat("vert") / avecDroit.length : null})}
+      ${tuileCompte({action:"filtre-dossier", f:"aremplir", n:nbAremplir, icone:"coche", actif:fd === "aremplir",
+        titre:"à compléter", alerte:"orange", pastille:[nbAremplir ? "présence à noter" : "tout est noté", nbAremplir ? "orange" : "vert"]})}
+    </div>
+    <div class="barre">
       <input type="search" id="recherche" placeholder="Rechercher un enfant…"
              class="champ-recherche" value="${ech(etat.recherche)}">
     </div>`;
