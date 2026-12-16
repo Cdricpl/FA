@@ -8,22 +8,25 @@
 :root{
   /* Les couleurs du logo du Service Familles d'Accueil. Le prune du sol et
      du mot « Service » est la couleur d'action : boutons, liens, sélection,
-     titre de page. Le jaune et l'orange du toit et du soleil réchauffent le
-     fond et la barre latérale, sans jamais servir d'alerte. Le gris de
-     « Familles d'Accueil » est celui des textes secondaires. Le rouge,
-     l'orange et le vert restent réservés à l'état des dossiers : une couleur
-     de la marque ne doit pas pouvoir passer pour une alerte. */
-  --fond:#f8f5f1; --carte:#ffffff; --texte:#2b2a2c; --doux:#636366; --bord:#e6dfd6;
-  --accent:#9c1c5b; --accent-doux:#f7e8ef;
-  --cote:#fcf3e8; --cote-actif:#ffffff; --cote-bord:#eedcc5;
+     carte mise en avant. Le jaune et l'orange du toit et du soleil
+     réchauffent le fond et les ornements, sans jamais servir d'alerte. Le
+     gris de « Familles d'Accueil » est celui des textes secondaires. Le
+     rouge, l'orange et le vert restent réservés à l'état des dossiers : une
+     couleur de la marque ne doit pas pouvoir passer pour une alerte. */
+  --fond:#f5f0ee; --carte:#ffffff; --texte:#241f24; --doux:#635d63; --bord:#ece4e2;
+  --accent:#9c1c5b; --accent-fonce:#5e0f37; --accent-clair:#c43a7c; --accent-doux:#f8e9f0;
+  --soleil:#f2a33a; --soleil-doux:#fff1dc;
+  --cote:#ffffff; --cote-actif:#9c1c5b; --cote-bord:#efe7e5;
+  /* fond des cases à l'intérieur d'une carte */
+  --creux:#f7f2f1;
   /* bord d'un champ de saisie : 3:1 au moins, sinon on ne voit pas où taper */
-  --bord-champ:#8f8a84; --bord-bouton:#d3cbc1;
-  --vert:#1c7a4b; --vert-f:#e6f2eb;
+  --bord-champ:#8f8a84; --bord-bouton:#e0d6d3;
+  --vert:#1c7a4b; --vert-f:#e4f3ea;
   /* Orange assombri : sur l'ancien, « Renouvellement proche » tombait à
      4,0:1, sous le seuil AA. */
-  --orange:#a8590b; --orange-f:#fdf3e8;
-  --rouge:#b3312c; --rouge-f:#fbeae9;
-  --gris:#636366; --gris-f:#f2eee9;
+  --orange:#a8590b; --orange-f:#fdf1e2;
+  --rouge:#b3312c; --rouge-f:#fbe9e8;
+  --gris:#636366; --gris-f:#f1ecea;
   --violet:#6a4ba8;
   /* catégories d'intervenant : le rose de la porte pour Maman, distinct du
      prune des boutons */
@@ -32,118 +35,232 @@
      En thème clair les aplats sont sombres, en thème sombre ils sont clairs :
      le blanc ne convient pas aux deux. */
   --sur-aplat:#ffffff;
-  --r:6px;
+  /* Les cartes mises en avant (prune, prune profond) gardent un texte blanc
+     dans les deux thèmes. */
+  --sur-vedette:#ffffff; --sur-vedette-doux:rgba(255,255,255,.82);
+  --ombre:0 1px 2px rgba(70,25,45,.05), 0 6px 22px rgba(70,25,45,.06);
+  --ombre-forte:0 2px 4px rgba(70,25,45,.06), 0 14px 34px rgba(70,25,45,.12);
+  --r:10px; --r-carte:20px;
 }
 @media (prefers-color-scheme: dark){
   :root{
-    --fond:#191718; --carte:#221f21; --texte:#edeaeb; --doux:#aba6a9; --bord:#38323a;
-    --accent:#e58ab4; --accent-doux:#3a2230;
-    --cote:#1e1a1c; --cote-actif:#2c272a; --cote-bord:#38323a;
-    --bord-champ:#776f75; --bord-bouton:#4a434a;
-    --vert:#6ad39a; --vert-f:#172f22;
-    --orange:#e8ac62; --orange-f:#33291a;
-    --rouge:#ef8e87; --rouge-f:#341f1e;
-    --gris:#aba6a9; --gris-f:#2c272a;
+    --fond:#17131a; --carte:#221c23; --texte:#efe9ee; --doux:#b0a7ae; --bord:#352c35;
+    --accent:#ec8fbb; --accent-fonce:#5e0f37; --accent-clair:#c43a7c; --accent-doux:#3b2231;
+    --soleil:#f2b25c; --soleil-doux:#3a2c1a;
+    --cote:#211a22; --cote-actif:#ec8fbb; --cote-bord:#352c35;
+    --creux:#2a222b;
+    --bord-champ:#7a7079; --bord-bouton:#463b46;
+    --vert:#6ad39a; --vert-f:#17301f;
+    --orange:#e8ac62; --orange-f:#35291a;
+    --rouge:#ef8e87; --rouge-f:#371f1e;
+    --gris:#b0a7ae; --gris-f:#2c242c;
     --violet:#b7a0e8;
     --papa:#86b3e8; --maman:#f08fb0;
     --sur-aplat:#1a0f14;
+    --ombre:0 1px 2px rgba(0,0,0,.3), 0 6px 22px rgba(0,0,0,.25);
+    --ombre-forte:0 2px 4px rgba(0,0,0,.35), 0 14px 34px rgba(0,0,0,.4);
   }
 }
 *{box-sizing:border-box}
 /* La police de Windows, celle de tous les autres programmes du poste.
    Chiffres de largeur fixe : les dates s'alignent d'une ligne à l'autre.
    (« font-variant-numeric » après le raccourci « font », qui le remet à zéro.) */
+/* Un fond à peine teinté : la chaleur du soleil en haut à gauche, le prune
+   en bas à droite. Les cartes blanches s'en détachent sans bordure. */
 body{margin:0;background:var(--fond);color:var(--texte);
+  background-image:radial-gradient(1100px 600px at 0% 0%, var(--soleil-doux), transparent 60%),
+                   radial-gradient(900px 700px at 100% 100%, var(--accent-doux), transparent 60%);
+  background-attachment:fixed;
   font:14px/1.45 "Segoe UI",system-ui,-apple-system,Roboto,"Helvetica Neue",Arial,sans-serif;
   font-variant-numeric:tabular-nums}
-h1{font-size:21px;font-weight:600;margin:0;line-height:1.25;color:var(--accent)}
-h2{font-size:15px;font-weight:600;margin:0 0 12px;line-height:1.3}
+h1{font-size:25px;font-weight:700;margin:0;line-height:1.2;color:var(--texte);letter-spacing:-.01em}
+h2{font-size:15.5px;font-weight:700;margin:0 0 12px;line-height:1.3}
 h3{font-size:13px;font-weight:600;color:var(--doux);margin:0 0 6px}
 svg{flex:none}
 
 /* ---------- Ossature ---------- */
 .appli{display:flex;min-height:100vh}
-/* Barre de navigation claire, comme le volet de l'Explorateur ou d'Outlook :
-   elle se fait oublier, l'œil va au contenu. */
-.cote{width:220px;flex:none;background:var(--cote);color:var(--texte);border-right:1px solid var(--cote-bord);
-  display:flex;flex-direction:column;padding:16px 10px;position:sticky;top:0;height:100vh}
-/* L'en-tête reprend le mot-symbole du logo : « Service » en prune, au-dessus
-   du nom, en gris. */
-.marque{padding:2px 10px 16px}
-.marque .service{display:block;font-size:12px;font-weight:600;color:var(--accent);letter-spacing:.02em}
-.marque .nom{display:block;font-weight:600;font-size:14.5px;color:var(--texte);line-height:1.25}
+/* La barre de navigation est une carte posée à gauche : l'onglet actif est
+   une pastille prune pleine, les autres restent discrets. */
+.cote{width:226px;flex:none;background:var(--cote);color:var(--texte);border:1px solid var(--cote-bord);
+  display:flex;flex-direction:column;padding:18px 12px;position:sticky;top:14px;
+  height:calc(100vh - 28px);margin:14px 0 14px 14px;border-radius:var(--r-carte);box-shadow:var(--ombre)}
+/* L'en-tête : le logo du programme (la maison au cœur, sous le soleil) et
+   son nom, puis le service en prune et la fonction. */
+.marque{padding:0 6px 20px}
+.marque-haut{display:flex;align-items:center;gap:11px;margin-bottom:10px}
+.marque .logo{width:44px;height:44px;flex:none;filter:drop-shadow(0 5px 10px rgba(156,28,91,.28))}
+.marque .service{display:block;font-size:11.5px;font-weight:700;color:var(--accent);letter-spacing:.01em}
+.marque .nom{display:block;font-weight:700;font-size:16px;color:var(--texte);line-height:1.15}
 .marque .role{display:block;font-size:12px;color:var(--doux)}
-.cote nav{display:flex;flex-direction:column;gap:2px}
-.cote nav button{display:flex;align-items:center;gap:10px;width:100%;text-align:left;
-  background:none;border:1px solid transparent;color:var(--texte);font:inherit;font-size:14px;
-  padding:7px 10px;border-radius:var(--r);cursor:pointer}
+.cote nav{display:flex;flex-direction:column;gap:4px}
+.cote nav button{display:flex;align-items:center;gap:11px;width:100%;text-align:left;
+  background:none;border:0;color:var(--texte);font:inherit;font-size:14px;
+  padding:10px 12px;border-radius:12px;cursor:pointer;transition:background .15s}
 .cote nav button svg{color:var(--doux)}
-.cote nav button:hover{background:rgba(120,70,20,.06)}
-.cote nav button.actif{background:var(--cote-actif);border-color:var(--cote-bord);font-weight:600;color:var(--accent)}
-.cote nav button.actif svg{color:var(--accent)}
+.cote nav button:hover{background:var(--accent-doux)}
+.cote nav button.actif{background:var(--cote-actif);font-weight:600;color:var(--sur-aplat);
+  box-shadow:0 6px 16px rgba(156,28,91,.25)}
+.cote nav button.actif svg{color:var(--sur-aplat)}
 .cote nav .compte{margin-left:auto;background:var(--rouge);color:var(--sur-aplat);font-size:11px;
-  font-weight:700;min-width:18px;padding:0 5px;line-height:18px;text-align:center;border-radius:9px}
-.cote .bas{margin-top:auto;padding-top:10px;border-top:1px solid var(--cote-bord)}
-.date-cote{display:block;padding:0 10px 8px;font-size:12px;color:var(--doux)}
+  font-weight:700;min-width:20px;padding:0 6px;line-height:20px;text-align:center;border-radius:10px}
+.cote nav button.actif .compte{background:var(--sur-aplat);color:var(--cote-actif)}
+.cote .bas{margin-top:auto;padding-top:12px;border-top:1px solid var(--cote-bord)}
+.date-cote{display:block;padding:0 12px 8px;font-size:12px;color:var(--doux)}
 
 .principal{flex:1;min-width:0;display:flex;flex-direction:column}
-.entete{padding:18px 28px 6px;display:flex;justify-content:space-between;align-items:center;
+.entete{padding:22px 28px 8px;display:flex;justify-content:space-between;align-items:center;
   gap:16px;flex-wrap:wrap}
-.entete p{margin:4px 0 0;color:var(--doux);font-size:13.5px}
+.entete p{margin:5px 0 0;color:var(--doux);font-size:13.5px}
 .entete p:empty{display:none}
 .entete-droite{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:flex-end}
-.stockage{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--doux)}
+.stockage{display:flex;align-items:center;gap:7px;font-size:12.5px;color:var(--doux);
+  background:var(--carte);border-radius:999px;padding:5px 6px 5px 14px;box-shadow:var(--ombre)}
+.stockage:empty{display:none}
 .stockage b{color:var(--texte);font-weight:600}
+.stockage button.b{border-radius:999px}
+/* La personne : initiales dans une pastille prune, nom et fonction. */
+.utilisateur{display:flex;align-items:center;gap:10px}
+.utilisateur:empty{display:none}
+.avatar{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;flex:none;
+  background:#9c1c5b;background-image:linear-gradient(135deg,var(--soleil),var(--accent-clair) 55%,var(--accent-fonce));
+  color:#fff;font-weight:700;font-size:14px;box-shadow:0 0 0 3px var(--carte), var(--ombre)}
+.utilisateur .qui{display:flex;flex-direction:column;line-height:1.25}
+.utilisateur .qui b{font-size:14px}
+.utilisateur .qui span{font-size:12px;color:var(--doux)}
 main{padding:10px 28px 28px;flex:1}
+/* Fenêtre étroite : le nom du dossier et celui de la personne cèdent la
+   place, pour que l'en-tête reste sur une ligne. */
+@media(max-width:1250px){
+  .stockage .nom-dossier,.utilisateur .qui{display:none}
+}
 
 @media(max-width:900px){
   .appli{flex-direction:column}
   .cote{width:auto;height:auto;position:static;flex-direction:row;align-items:center;
-    gap:10px;padding:8px 10px;overflow-x:auto;border-right:0;border-bottom:1px solid var(--bord)}
+    gap:10px;padding:8px 10px;overflow-x:auto;margin:10px 10px 0;border-radius:16px}
   .marque{padding:0 6px}
-  .marque .role,.date-cote{display:none}
+  .marque .role,.date-cote,.marque .service,.marque .nom{display:none}
+  .marque-haut{margin:0}
+  .marque .logo{width:34px;height:34px}
   .cote nav{flex-direction:row;gap:2px}
   .cote nav button span.lib{display:none}
   .cote .bas{margin:0 0 0 auto;padding:0;border:0}
   .entete,main{padding-left:16px;padding-right:16px}
+  .utilisateur .qui{display:none}
 }
 
 /* ---------- Panneaux ---------- */
-.carte{background:var(--carte);border:1px solid var(--bord);border-radius:var(--r);padding:16px}
+.carte{background:var(--carte);border:1px solid transparent;border-radius:var(--r-carte);padding:18px 20px;
+  box-shadow:var(--ombre)}
 .carte + .carte{margin-top:14px}
 /* dans une grille, c'est l'espacement de la grille qui compte : sans ceci,
    le deuxième et le troisième panneau descendaient de 14 px */
 .grille > .carte + .carte{margin-top:0}
 .carte .tete{display:flex;align-items:center;gap:10px;margin-bottom:10px}
 .carte .tete h2{margin:0;flex:1}
-.grille{display:grid;gap:14px;align-items:start}
+.grille{display:grid;gap:16px;align-items:start}
 /* Accueil : sur une fenêtre courte, c'est la liste d'un panneau qui défile,
    pas la page — l'aperçu du jour reste entier sous les yeux. */
 @media(max-height:820px){
-  .grille.g3 > .carte > ul.liste{max-height:calc(100vh - 330px);overflow-y:auto}
+  .grille.g3 > .carte > ul.liste{max-height:calc(100vh - 430px);min-height:60px;overflow-y:auto}
 }
+.grille.g3.accueil{align-items:stretch}
 @media(min-width:1000px){
   .g2{grid-template-columns:1fr 1fr}
   .g3{grid-template-columns:1fr 1fr 1fr}
 }
 
-/* ---------- Barre de chiffres ----------
-   Une seule bande, des cases séparées par un filet : on y lit des nombres,
-   pas des cartes. Le chiffre ne prend de la couleur que s'il y a quelque
-   chose à faire (rouge, orange) ; sinon il reste à l'encre normale. La case
-   choisie comme filtre est soulignée, comme un onglet. */
-.tuiles{display:flex;flex-wrap:wrap;background:var(--carte);border:1px solid var(--bord);
-  border-radius:var(--r);margin-bottom:14px;overflow:hidden}
-.tuile{flex:1 1 160px;display:flex;align-items:baseline;gap:8px;background:none;border:0;
-  border-left:1px solid var(--bord);padding:10px 14px;cursor:pointer;
-  font:inherit;color:inherit;text-align:left;min-width:0}
-.tuile:first-child{border-left:0}
-.tuile:hover{background:var(--fond)}
-.tuile.actif{background:var(--accent-doux);box-shadow:inset 0 -2px 0 var(--accent)}
-.tuile .n{font-size:20px;font-weight:600;line-height:1.2}
+/* ---------- Chiffres ----------
+   Une rangée de cartes : le chiffre en grand, ce qu'il compte en dessous.
+   Le chiffre ne prend de la couleur que s'il y a quelque chose à faire
+   (rouge, orange) ; sinon il reste à l'encre normale. La case choisie comme
+   filtre devient prune pleine. */
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px;margin-bottom:16px}
+.tuile{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;
+  background:var(--carte);border:1px solid transparent;border-radius:16px;box-shadow:var(--ombre);
+  padding:12px 16px;cursor:pointer;font:inherit;color:inherit;text-align:left;min-width:0;
+  transition:transform .15s, box-shadow .15s}
+.tuile:hover{transform:translateY(-1px);box-shadow:var(--ombre-forte)}
+.tuile.actif{background:#9c1c5b;background-image:linear-gradient(135deg,#c43a7c,#9c1c5b 60%);
+  color:var(--sur-vedette)}
+.tuile.actif .n,.tuile.actif .t{color:var(--sur-vedette)}
+.tuile .n{font-size:26px;font-weight:700;line-height:1.15;letter-spacing:-.02em}
 .tuile .n.rouge{color:var(--rouge)} .tuile .n.orange{color:var(--orange)}
-.tuile .n.zero{color:var(--doux);font-weight:400}
-.tuile .t{font-size:13.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tuile .n.zero{color:var(--doux);font-weight:500}
+.tuile .t{font-size:13px;color:var(--doux);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+/* sur l'accueil : une icône dans une bulle et une pastille d'état */
+.tuile .bulle{position:absolute;top:14px;right:14px;width:38px;height:38px;border-radius:12px;
+  display:grid;place-items:center;background:var(--accent-doux);color:var(--accent)}
+.tuile .pastille{margin-top:6px}
+
+/* Pastille : un mot court sur fond teinté. */
+.pastille{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:600;
+  padding:2px 9px;border-radius:999px;background:var(--gris-f);color:var(--doux);white-space:nowrap}
+.pastille.rouge{background:var(--rouge-f);color:var(--rouge)}
+.pastille.orange{background:var(--orange-f);color:var(--orange)}
+.pastille.vert{background:var(--vert-f);color:var(--vert)}
+
+/* ---------- Accueil ---------- */
+/* Les gestes de tous les jours : une rangée de tuiles, la première pleine. */
+.actions-rapides{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:12px;margin-bottom:16px}
+.action-rapide{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;
+  min-height:88px;padding:12px 10px;background:var(--carte);color:var(--texte);border:1px solid transparent;
+  border-radius:18px;box-shadow:var(--ombre);font:inherit;font-size:13.5px;font-weight:600;text-align:center;
+  cursor:pointer;transition:transform .15s, box-shadow .15s}
+.action-rapide:hover{transform:translateY(-2px);box-shadow:var(--ombre-forte)}
+.action-rapide .ic{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;
+  background:var(--accent-doux);color:var(--accent)}
+.action-rapide.pleine{background:#2a1520;background-image:linear-gradient(135deg,#3d1a2d,#1f1218);color:#fff}
+.action-rapide.pleine .ic{background:var(--soleil);color:#2a1520}
+@media (prefers-color-scheme: dark){
+  .action-rapide.pleine{background:#8e1953;background-image:linear-gradient(135deg,#b02a6b,#5e0f37)}
+}
+/* Jauge : la part des dossiers en ordre. */
+.jauge{display:block;width:100%;height:6px;border-radius:3px;background:var(--creux);margin-top:8px;overflow:hidden}
+.jauge i{display:block;height:100%;border-radius:3px;background:var(--vert)}
+/* Bouton rond « ouvrir » en haut à droite d'une carte. */
+button.rond{width:32px;height:32px;flex:none;border-radius:50%;border:1px solid var(--bord-bouton);
+  background:var(--carte);color:var(--texte);display:grid;place-items:center;cursor:pointer;padding:0}
+button.rond:hover{background:var(--texte);color:var(--carte);border-color:var(--texte)}
+/* La carte prune des rencontres : couleurs fixes, les mêmes dans les deux
+   thèmes, et un texte toujours blanc. */
+.carte.vedette{position:relative;overflow:hidden;background-color:#8e1953;
+  background-image:linear-gradient(150deg,#b02a6b 0%,#8e1953 45%,#5e0f37 100%);color:var(--sur-vedette)}
+.vedette-deco{position:absolute;right:-60px;top:-60px;width:180px;height:180px;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%, rgba(242,163,58,.55), rgba(242,163,58,0) 65%);pointer-events:none}
+.carte.vedette > *{position:relative}
+.carte.vedette h2{color:var(--sur-vedette)}
+.carte.vedette ul.liste li{border-top-color:rgba(255,255,255,.18)}
+.carte.vedette .lien-nom,.carte.vedette .lien,.carte.vedette .rien{color:var(--sur-vedette)}
+.carte.vedette .pt,.carte.vedette .droite span{color:var(--sur-vedette-doux)}
+.carte.vedette .droite{color:var(--sur-vedette)}
+.carte.vedette button.rond{background:#fff;color:#8e1953;border-color:#fff}
+.carte.vedette button.rond:hover{background:var(--soleil);border-color:var(--soleil);color:#2a1520}
+.date-bloc{flex:none;width:44px;height:46px;border-radius:12px;background:#fff;color:#8e1953;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;font-size:11px;line-height:1.1}
+.date-bloc b{font-size:17px}
+.carte.vedette .alerte-vedette{background:#fff4e5;color:#8a4706;border-radius:999px;padding:4px 12px;
+  margin-top:10px;font-weight:600;font-size:12.5px}
+.carte .tete .pastille{margin-left:auto}
+.grille.g3 > .carte > ul.liste{scrollbar-width:thin}
+.carte.vedette ul.liste{scrollbar-color:rgba(255,255,255,.55) transparent}
+@media(max-width:1250px){ .carte{padding:16px} }
+input[type=checkbox],input[type=radio]{accent-color:var(--accent)}
+
+/* Fenêtre basse : tout reste sur un écran, en plus serré. */
+@media(max-height:820px){
+  .entete{padding-top:14px}
+  h1{font-size:22px}
+  .actions-rapides{gap:10px;margin-bottom:12px}
+  .action-rapide{flex-direction:row;min-height:0;padding:8px 10px;gap:8px;font-size:12.5px;line-height:1.25;
+    text-align:left;justify-content:flex-start}
+  .action-rapide .ic{width:30px;height:30px;border-radius:9px}
+  .tuiles{margin-bottom:12px;gap:10px}
+  .tuile{padding:9px 14px}
+  .tuile .n{font-size:22px}
+  .tuile .bulle{width:32px;height:32px;top:10px;right:10px}
+}
 
 /* ---------- Listes ---------- */
 ul.liste{list-style:none;margin:0;padding:0}
@@ -170,7 +287,7 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 th{text-align:left;font-size:12.5px;font-weight:600;color:var(--doux);
   padding:7px 10px;border-bottom:1px solid var(--bord);white-space:nowrap}
 td{padding:8px 10px;border-bottom:1px solid var(--bord);vertical-align:middle}
-tbody tr:hover{background:var(--fond)}
+tbody tr:hover{background:var(--creux)}
 tbody tr:last-child td{border-bottom:0}
 td.num,th.num{text-align:right;white-space:nowrap}
 .vide{padding:24px 10px;text-align:center;color:var(--doux)}
@@ -190,13 +307,15 @@ td.num,th.num{text-align:right;white-space:nowrap}
 
 /* ---------- Boutons ---------- */
 button.b{display:inline-flex;align-items:center;gap:6px;background:var(--carte);color:var(--texte);
-  border:1px solid var(--bord-bouton);border-radius:var(--r);padding:6px 12px;font:inherit;font-size:13.5px;cursor:pointer}
-button.b:hover{background:var(--fond)}
-button.b.primaire{background:var(--accent);border-color:var(--accent);color:var(--sur-aplat)}
-button.b.primaire:hover{filter:brightness(1.1)}
+  border:1px solid var(--bord-bouton);border-radius:var(--r);padding:7px 14px;font:inherit;font-size:13.5px;
+  font-weight:500;cursor:pointer;transition:background .15s, box-shadow .15s}
+button.b:hover{background:var(--creux)}
+button.b.primaire{background:var(--accent);border-color:var(--accent);color:var(--sur-aplat);font-weight:600;
+  box-shadow:0 4px 12px rgba(156,28,91,.22)}
+button.b.primaire:hover{filter:brightness(1.08)}
 button.b.danger{color:var(--rouge)}
 button.b.danger:hover{background:var(--rouge-f)}
-button.b.mini{padding:3px 9px;font-size:13px}
+button.b.mini{padding:4px 11px;font-size:13px;border-radius:8px}
 .actions{display:flex;gap:6px;flex-wrap:wrap}
 td .actions{flex-wrap:nowrap;justify-content:flex-end}
 td:last-child{white-space:nowrap}
@@ -219,24 +338,24 @@ label.champ>span{display:block;font-size:12.5px;color:var(--doux);margin-bottom:
 .aide{font-size:12.5px;color:var(--doux);margin:5px 0 0}
 
 /* ---------- Modale ---------- */
-.voile{position:fixed;inset:0;background:rgba(20,22,25,.45);display:flex;align-items:flex-start;
+.voile{position:fixed;inset:0;background:rgba(40,15,28,.42);backdrop-filter:blur(3px);display:flex;align-items:flex-start;
   justify-content:center;padding:26px 14px;overflow:auto;z-index:100}
-.modale{background:var(--carte);border-radius:var(--r);box-shadow:0 12px 32px rgba(0,0,0,.22);
+.modale{background:var(--carte);border-radius:var(--r-carte);box-shadow:0 20px 50px rgba(40,10,25,.28);
   width:100%;max-width:620px;border:1px solid var(--bord)}
-.modale header{padding:18px 20px 0}
+.modale header{padding:20px 22px 0}
+.modale header h2{font-size:17px}
 .modale header h2{margin:0}
-.modale .corps{padding:14px 20px}
-.modale .pied{padding:14px 20px;border-top:1px solid var(--bord);display:flex;gap:8px;justify-content:flex-end}
+.modale .corps{padding:14px 22px}
+.modale .pied{padding:14px 22px;border-top:1px solid var(--bord);display:flex;gap:8px;justify-content:flex-end}
 
 /* ---------- Notifications ---------- */
-/* Filtres : un sélecteur d'un seul tenant, comme dans les logiciels de
-   bureau, plutôt qu'une rangée de pastilles arrondies. */
-.filtres{display:inline-flex;flex-wrap:wrap;border:1px solid var(--bord-bouton);border-radius:var(--r);overflow:hidden}
-.filtres button{border:0;border-left:1px solid var(--bord);background:var(--carte);color:var(--texte);
+/* Filtres : un sélecteur d'un seul tenant, sur fond creusé ; le choix
+   actif ressort en carte blanche. */
+.filtres{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;background:var(--creux);border-radius:12px}
+.filtres button{border:0;background:none;color:var(--texte);border-radius:9px;
   padding:5px 12px;font:inherit;font-size:13px;cursor:pointer}
-.filtres button:first-child{border-left:0}
-.filtres button:hover{background:var(--fond)}
-.filtres button.actif{background:var(--accent-doux);color:var(--accent);font-weight:600}
+.filtres button:hover{background:var(--carte)}
+.filtres button.actif{background:var(--carte);color:var(--accent);font-weight:600;box-shadow:0 1px 3px rgba(70,25,45,.12)}
 .filtres .n{color:var(--doux);margin-left:3px}
 .filtres button.actif .n{color:inherit}
 /* État de la notification, dans sa colonne du tableau des dossiers */
@@ -280,15 +399,15 @@ label.champ>span{display:block;font-size:12.5px;color:var(--doux);margin-bottom:
    lui gardant sa taille (170 × 123 px) : on ne dépend pas de ce détail. */
 .plus:not([open])>.menu{display:none}
 .plus>summary::marker{content:""}
-.plus>summary:hover{background:var(--fond)}
+.plus>summary:hover{background:var(--creux)}
 .plus[open]>summary{background:var(--accent-doux)}
 /* Le menu ouvert : une liste de commandes, comme un menu Windows, pas une
    pile de boutons encadrés. */
-.plus .menu{display:flex;flex-direction:column;margin-top:4px;padding:3px;min-width:170px;
-  border:1px solid var(--bord-bouton);border-radius:var(--r);background:var(--carte);text-align:left}
+.plus .menu{display:flex;flex-direction:column;margin-top:4px;padding:4px;min-width:170px;
+  border:1px solid var(--bord);border-radius:12px;background:var(--carte);text-align:left;box-shadow:var(--ombre-forte)}
 .plus .menu button.b{justify-content:flex-start;width:100%;border:0;background:none;
   padding:5px 9px;border-radius:4px}
-.plus .menu button.b:hover{background:var(--fond)}
+.plus .menu button.b:hover{background:var(--creux)}
 
 
 /* ---------- Rapports : l'année civile ----------
@@ -352,8 +471,8 @@ label.champ>span{display:block;font-size:12.5px;color:var(--doux);margin-bottom:
 .carte .tete.dv-tete h2{flex:0 1 auto;white-space:nowrap;font-size:17px}
 
 /* Le bandeau de faits : ce qu'on veut savoir sans avoir à chercher. */
-.faits{display:flex;flex-wrap:wrap;border:1px solid var(--bord);border-radius:var(--r);margin:0 0 4px}
-.fait{flex:1 1 120px;padding:8px 12px;border-left:1px solid var(--bord)}
+.faits{display:flex;flex-wrap:wrap;background:var(--creux);border-radius:14px;margin:0 0 4px}
+.fait{flex:1 1 120px;padding:10px 14px;border-left:1px solid var(--bord)}
 .fait:first-child{border-left:0}
 .fait .l{display:block;font-size:12px;color:var(--doux)}
 .fait .v{display:block;font-size:14px;font-weight:600}
@@ -379,9 +498,9 @@ h3.titre-section{font-size:14px;color:var(--texte);margin:18px 0 6px}
 .schema{display:grid;gap:12px;grid-template-columns:1fr}
 @media(min-width:620px){.schema{grid-template-columns:1fr 1fr}}
 @media(min-width:1000px){.schema{grid-template-columns:repeat(5,1fr)}}
-.sem{border:1px solid var(--bord);border-radius:var(--r);padding:10px 12px}
+.sem{border:1px solid var(--bord);border-radius:16px;padding:12px 14px}
 .sem h3{font-size:14px;color:var(--texte);margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--bord)}
-.sem.hors{background:var(--fond)}
+.sem.hors{background:var(--creux)}
 ul.sch{list-style:none;margin:0;padding:0}
 ul.sch li{padding:6px 0;border-top:1px solid var(--bord);display:flex;flex-direction:column;gap:1px}
 ul.sch li:first-child{border-top:0}
@@ -418,7 +537,7 @@ ul.sch li:first-child{border-top:0}
    ligne dépassait sous le texte. */
 div.note-vive{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;
   overflow:hidden;line-height:18px;max-height:63px}
-.note-vive:hover{border-color:var(--bord);background:var(--fond)}
+.note-vive:hover{border-color:var(--bord);background:var(--creux)}
 .note-vive:focus{outline:2px solid var(--accent);outline-offset:-1px}
 textarea.note-vive{border-color:var(--bord);background:var(--carte);width:100%;
   min-height:74px;max-height:40vh}
@@ -426,7 +545,7 @@ textarea.note-vive{border-color:var(--bord);background:var(--carte);width:100%;
 /* ---------- Divers ---------- */
 .doux{color:var(--doux)} .pt{font-size:12.5px} .nowrap{white-space:nowrap}
 .tache-faite{text-decoration:line-through;color:var(--doux)}
-.encadre{border:1px solid var(--bord);border-radius:var(--r);padding:10px 12px;background:var(--fond);margin-bottom:12px}
+.encadre{border:1px solid var(--bord);border-radius:14px;padding:12px 14px;background:var(--creux);margin-bottom:12px}
 .encadre.ok{border-color:var(--vert);background:var(--vert-f)}
 .encadre.attention{border-color:var(--orange);background:var(--orange-f)}
 .encadre.souci{border-color:var(--rouge);background:var(--rouge-f)}
@@ -456,8 +575,12 @@ code{background:var(--gris-f);padding:1px 5px;border-radius:4px;font-size:12.5px
 
 @media print{
   .cote,.barre,footer,.actions,button,.filtres,.entete-droite,.plus{display:none !important}
-  body{background:#fff}
+  body{background:#fff;background-image:none}
   .appli{display:block}
+  .carte,.tuile{box-shadow:none !important}
+  .actions-rapides,.vedette-deco{display:none !important}
+  .carte.vedette{background:#fff !important;color:#000 !important;border:1px solid #bbb}
+  .carte.vedette *{color:#000 !important}
   main,.entete{padding:0}
   .carte,.sem,.tab-annee tbody{break-inside:avoid;border-color:#bbb}
   /* Les compteurs résument la page : ils restent. */
@@ -480,8 +603,11 @@ code{background:var(--gris-f);padding:1px 5px;border-radius:4px;font-size:12.5px
 <div class="appli">
   <aside class="cote">
     <div class="marque">
+      <div class="marque-haut">
+        <img class="logo" src="icone.png" alt="" width="44" height="44">
+        <span class="nom">Gestion des dossiers</span>
+      </div>
       <span class="service">Service Familles d'Accueil</span>
-      <span class="nom">Gestion des dossiers</span>
       <span class="role" id="role-marque">Intervenant SAAF</span>
     </div>
     <nav id="nav"></nav>
@@ -499,6 +625,7 @@ code{background:var(--gris-f);padding:1px 5px;border-radius:4px;font-size:12.5px
       </div>
       <div class="entete-droite">
         <div class="stockage" id="etat-stockage"></div>
+        <div class="utilisateur" id="utilisateur"></div>
       </div>
     </div>
     <main id="vue"></main>
@@ -984,7 +1111,7 @@ function majEtatStockage(){
       bouton = '<button class="b mini" data-fs="aide">Voir</button>';
     }else{
       couleur = "vert";
-      texte = "<b>" + ech(FS.nom) + "</b>" + (FS.dernier ? " · enregistré à " + heureCourte(FS.dernier) : "");
+      texte = '<b class="nom-dossier">' + ech(FS.nom) + "</b>" + (FS.dernier ? '<span class="nom-dossier"> · </span>enregistré à ' + heureCourte(FS.dernier) : "");
       bouton = '<button class="b mini" data-fs="ouvrir">Ouvrir le dossier</button>';
     }
     n.innerHTML = '<span class="puce ' + couleur + '"></span><span>' + texte + "</span>" + bouton;
@@ -998,7 +1125,7 @@ function majEtatStockage(){
     bouton = '<button class="b mini" data-fs="choisir">Corriger</button>';
   }else if(FS.dossier){
     couleur = "vert";
-    texte = "<b>" + ech(FS.nom) + "</b>" + (FS.dernier ? " · enregistré à " + heureCourte(FS.dernier) : "");
+    texte = '<b class="nom-dossier">' + ech(FS.nom) + "</b>" + (FS.dernier ? '<span class="nom-dossier"> · </span>enregistré à ' + heureCourte(FS.dernier) : "");
   }else if(FS.enAttente){
     couleur = "orange"; texte = "<b>" + ech(FS.nom) + "</b> à reconnecter";
     bouton = '<button class="b mini" data-fs="reconnecter">Reconnecter</button>';
@@ -1020,6 +1147,14 @@ const TRACES = {
   visites:  '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/>',
   reglages: '<path d="M4 21v-7"/><path d="M4 10V3"/><path d="M12 21v-9"/><path d="M12 8V3"/><path d="M20 21v-5"/><path d="M20 12V3"/><path d="M1 14h6"/><path d="M9 8h6"/><path d="M17 16h6"/>',
   cadenas:  '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+  enfantPlus:'<path d="M15 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><path d="M19 8v6"/><path d="M22 11h-6"/>',
+  coeur:    '<path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/>',
+  horloge:  '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+  repete:   '<rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4"/><path d="M8 2v4"/><path d="M3 10h18"/><path d="M8 14h.01"/><path d="M12 14h.01"/><path d="M16 14h.01"/><path d="M8 17.5h.01"/><path d="M12 17.5h.01"/>',
+  coche:    '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m8 12 3 3 5-6"/>',
+  word:     '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/>',
+  cloche:   '<path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/>',
+  fleche:   '<path d="M7 17 17 7"/><path d="M7 7h10v10"/>',
 };
 function ic(nom, taille){
   const t = taille || 18;
@@ -1038,8 +1173,13 @@ function tuileCompte(o){
   const couleur = !o.n ? " zero" : (o.alerte ? " " + o.alerte : "");
   return '<button class="tuile' + (o.actif ? " actif" : "") + '" title="' +
     ech(o.titre + (o.sous ? " — " + o.sous : "")) + '"' + attr + ">" +
+    (o.icone ? '<span class="bulle" aria-hidden="true">' + ic(o.icone, 19) + "</span>" : "") +
     '<span class="n' + couleur + '">' + o.n + "</span>" +
-    '<span class="t">' + ech(o.titre) + "</span></button>";
+    '<span class="t">' + ech(o.titre) + "</span>" +
+    (o.pastille ? '<span class="pastille ' + (o.pastille[1] || "") + '">' + ech(o.pastille[0]) + "</span>" : "") +
+    (o.jauge != null ? '<span class="jauge" aria-hidden="true"><i style="width:' +
+      Math.round(Math.max(0, Math.min(1, o.jauge)) * 100) + '%"></i></span>' : "") +
+    "</button>";
 }
 
 /** Sélecteur d'un seul tenant : « Tous 22 | En ordre 14 | À réclamer 7 ».
@@ -1310,13 +1450,22 @@ function rendre(){
   document.getElementById("bouton-reglages").innerHTML =
     ic("reglages") + '<span class="lib">Paramètres</span>';
 
-  /* Pas de formule d'accueil ni de phrase sous le titre : l'accueil porte
-     la date du jour, les autres écrans leur nom, et c'est tout. */
+  /* L'accueil salue par le prénom et donne la date ; les autres écrans
+     portent leur nom. */
   const o = ONGLETS.find(x => x.id === onglet) || ONGLETS[0];
   const jour = fmtLong(aujourdHui());
-  document.getElementById("titre").textContent = onglet === "accueil" ? jour : o.titre;
-  document.getElementById("sous-titre").textContent = "";
+  const prenom = String(u.nom || "").trim().split(/\s+/)[0] || "";
+  const h = new Date().getHours();
+  document.getElementById("titre").textContent = onglet === "accueil"
+    ? (h >= 18 ? "Bonsoir" : "Bonjour") + (prenom ? " " + prenom : "") : o.titre;
+  document.getElementById("sous-titre").textContent = onglet === "accueil"
+    ? jour + " · voici l'essentiel de votre journée." : "";
   document.getElementById("date-jour").textContent = onglet === "accueil" ? "" : jour;
+  const initiales = String(u.nom || "").trim().split(/\s+/).filter(Boolean).slice(0, 2)
+    .map(m => m[0].toUpperCase()).join("");
+  document.getElementById("utilisateur").innerHTML = u.nom
+    ? '<span class="avatar" aria-hidden="true">' + ech(initiales) + "</span>" +
+      '<span class="qui"><b>' + ech(u.nom) + "</b><span>" + ech(u.fonction || "") + "</span></span>" : "";
   if(FS.verrou){
     document.getElementById("titre").textContent = "Reprise des données";
     document.getElementById("sous-titre").textContent =
@@ -1413,17 +1562,40 @@ function vueAccueil(){
   const MAX = 4;
 
   const s = (n, un, plusieurs) => n > 1 ? plusieurs : un;
+
+  /* Les gestes de tous les jours, à un clic. */
+  const RAPIDES = [
+    ["enfant-nouveau",    "enfantPlus", "Nouvel enfant"],
+    ["visite-nouvelle",   "coeur",      "Nouveau droit de visite"],
+    ["rencontre-libre",   "horloge",    "Nouvelle rencontre"],
+    ["rencontres-libres", "repete",     "Plusieurs dates"],
+    ["tache-nouvelle",    "coche",      "Nouvelle tâche"],
+    ["word",              "word",       "Exporter les notes"]
+  ];
+  const actions = '<div class="actions-rapides">' + RAPIDES.map(([a, i, t], k) =>
+    '<button class="action-rapide' + (k === 0 ? " pleine" : "") + '" data-action="' + a + '">' +
+    '<span class="ic" aria-hidden="true">' + ic(i, 21) + "</span><span>" + t + "</span></button>").join("") + "</div>";
+
+  const enRetard  = rapports.filter(o => o.date < auj).length;
+  const tRetard   = taches.filter(t => t.enRetard).length, tAuj = taches.filter(t => t.pourAuj).length;
+  const semaine   = visites.filter(o => o.rencontre.date <= decalerJours(auj, 7)).length;
+  const enOrdre   = DB.enfants.filter(e => statutNotif(e).code === "vert").length;
   const tuiles = `<div class="tuiles">
-    ${tuileCompte({onglet:"rapports", filtre:"annee", n:rapports.length,
+    ${tuileCompte({onglet:"rapports", filtre:"annee", n:rapports.length, icone:"rapports",
       titre:s(rapports.length, "rapport à préparer", "rapports à préparer"),
-      alerte: rapports.some(o => o.date < auj) ? "rouge" : "orange"})}
-    ${tuileCompte({action:"taches-toutes", f:"", n:taches.length,
+      alerte: enRetard ? "rouge" : "orange",
+      pastille: enRetard ? [enRetard + " en retard", "rouge"] : (rapports.length ? ["dans les délais", "vert"] : ["rien à rendre", ""])})}
+    ${tuileCompte({action:"taches-toutes", f:"", n:taches.length, icone:"coche",
       titre:s(taches.length, "tâche à faire", "tâches à faire"),
-      alerte: taches.some(t => t.enRetard) ? "rouge" : ""})}
-    ${tuileCompte({onglet:"enfants", filtre:"attente", n:notifs,
-      titre:s(notifs, "notification à réclamer", "notifications à réclamer"), alerte:"rouge"})}
-    ${tuileCompte({onglet:"visites", n:visites.length,
-      titre:s(visites.length, "rencontre à venir", "rencontres à venir")})}
+      alerte: tRetard ? "rouge" : "",
+      pastille: tRetard ? [tRetard + " en retard", "rouge"] : (tAuj ? [tAuj + " aujourd'hui", "orange"] : ["rien d'urgent", "vert"])})}
+    ${tuileCompte({onglet:"enfants", filtre:"attente", n:notifs, icone:"cloche",
+      titre:s(notifs, "notification à réclamer", "notifications à réclamer"), alerte:"rouge",
+      pastille: [enOrdre + "/" + DB.enfants.length + " en ordre", notifs ? "" : "vert"],
+      jauge: DB.enfants.length ? enOrdre / DB.enfants.length : null})}
+    ${tuileCompte({onglet:"visites", n:visites.length, icone:"visites",
+      titre:s(visites.length, "rencontre à venir", "rencontres à venir"),
+      pastille: [semaine ? semaine + " cette semaine" : "aucune cette semaine", ""]})}
   </div>`;
 
   const dujour = taches.filter(t => t.enRetard || t.pourAuj || t.demain).slice(0, MAX);
@@ -1462,7 +1634,7 @@ function vueAccueil(){
             <input type="checkbox" data-action="tache-bascule" data-id="${t.id}"
                    class="coche-tache" aria-label="Terminer">
             <span class="extensible">${ech(t.texte)}</span>
-            <span class="et ${t.enRetard?"rouge":(t.pourAuj?"orange":"gris")}">${
+            <span class="pastille ${t.enRetard?"rouge":(t.pourAuj?"orange":"")}">${
               t.enRetard ? "En retard" : (t.pourAuj ? "Aujourd'hui" : "Demain")}</span>
           </li>`).join("") + "</ul>" : '<p class="rien">Rien de prévu pour aujourd\'hui.</p>')}
       <button class="lien" data-action="taches-toutes">${toutes
@@ -1472,7 +1644,8 @@ function vueAccueil(){
 
   const carteRapports = `
     <div class="carte">
-      <div class="tete"><h2>Rapports à rendre</h2></div>
+      <div class="tete"><h2>Rapports à rendre</h2>
+        <button class="rond" data-onglet="rapports" title="Voir le calendrier des échéances" aria-label="Voir le calendrier des échéances">${ic("fleche", 16)}</button></div>
       ${rapports.length ? '<ul class="liste">' + rapports.slice(0, MAX).map(o => {
         const retard = o.date < aujourdHui();
         return `<li>
@@ -1481,7 +1654,7 @@ function vueAccueil(){
                  aria-label="Marquer le rapport comme envoyé">
           <span class="extensible"><span class="nom-enfant">${ech(nomComplet(o.enfant))}</span>
             <br><span class="doux pt">${ech(nomRapport(o.type))} — ${ech(fmtFR(o.date))}</span></span>
-          <span class="et ${retard ? "rouge" : o.st.code}">${retard
+          <span class="pastille ${retard ? "rouge" : o.st.code}">${retard
             ? "Retard " + pluriel(joursEntre(o.date, aujourdHui()),"j","j")
             : ech(o.st.label)}</span>
         </li>`; }).join("") + "</ul>"
@@ -1489,26 +1662,31 @@ function vueAccueil(){
       <button class="lien" data-onglet="rapports">Voir le calendrier des échéances</button>
     </div>`;
 
+  /* La carte mise en avant : les prochaines rencontres, sur le prune du logo. */
   const carteVisites = `
-    <div class="carte">
-      <div class="tete"><h2>Rencontres à venir</h2></div>
+    <div class="carte vedette">
+      <span class="vedette-deco" aria-hidden="true"></span>
+      <div class="tete"><h2>Rencontres à venir</h2>
+        <button class="rond" data-onglet="visites" title="Voir tous les droits de visite" aria-label="Voir tous les droits de visite">${ic("fleche", 16)}</button></div>
       ${visites.length ? '<ul class="liste">' + visites.slice(0, MAX).map(o => `<li>
+        <span class="date-bloc" aria-hidden="true"><b>${parseISO(o.rencontre.date).getDate()}</b>${
+          ["janv","févr","mars","avr","mai","juin","juil","août","sept","oct","nov","déc"][parseISO(o.rencontre.date).getMonth()]}</span>
         <span class="extensible"><button class="lien-nom nom-enfant" data-action="choisir-enfant"
           data-id="${o.enfant.id}" title="Ouvrir son dossier">${ech(libelleDroit(o.enfant, o.visite))}</button>
-          <br><span class="doux pt">${ech(libelleParent(o.visite))}</span></span>
+          <br><span class="pt">${ech(libelleParent(o.visite))}</span></span>
         <span class="nowrap pt droite">
           ${ech(jourCourt(o.rencontre.date))}
-          ${heuresDe(o.rencontre) ? '<br><span class="doux">' + ech(heuresDe(o.rencontre)) + "</span>" : ""}
+          ${heuresDe(o.rencontre) ? '<br><span>' + ech(heuresDe(o.rencontre)) + "</span>" : ""}
         </span></li>`).join("") + "</ul>"
         : '<p class="rien">Aucune rencontre programmée.</p>'}
-      ${aRemplir.length ? '<button class="lien et orange" data-onglet="visites" data-filtre="aremplir">' +
+      ${aRemplir.length ? '<button class="lien alerte-vedette" data-onglet="visites" data-filtre="aremplir">' +
         pluriel(aRemplir.length,"rencontre") + " passée(s) sans compte rendu</button><br>" : ""}
       <button class="lien" data-onglet="visites">Voir tous les droits de visite</button>
     </div>`;
 
-  return tuiles + (toutes
+  return actions + tuiles + (toutes
     ? carteTaches + '<div class="grille g2 haut-marge">' + carteRapports + carteVisites + "</div>"
-    : '<div class="grille g3">' + carteTaches + carteRapports + carteVisites + "</div>");
+    : '<div class="grille g3 accueil">' + carteTaches + carteRapports + carteVisites + "</div>");
 }
 
 /* =========================================================================
@@ -3341,6 +3519,8 @@ function actionner(b){
       break;
 
     /* --- rencontres --- */
+    case "rencontre-libre":   formRencontre(null, null, null); break;
+    case "rencontres-libres": formRencontresMultiples(null, null); break;
     case "rencontres-enfant": {
       const vs = visitesDe(e);
       if(!vs.length){ alert("Ajoutez d'abord un droit de visite pour " + nomComplet(e) + "."); break; }

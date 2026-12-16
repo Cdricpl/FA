@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" width="256" height="256">
+  <defs>
+    <linearGradient id="fond" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#c13a7b"/>
+      <stop offset=".5" stop-color="#9c1c5b"/>
+      <stop offset="1" stop-color="#5e0f37"/>
+    </linearGradient>
+    <radialGradient id="soleil" cx=".35" cy=".35" r=".7">
+      <stop offset="0" stop-color="#ffd36b"/>
+      <stop offset="1" stop-color="#f2a33a"/>
+    </radialGradient>
+    <radialGradient id="halo" cx=".5" cy=".5" r=".5">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#ffffff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="8" y="8" width="240" height="240" rx="58" fill="url(#fond)"/>
+  <clipPath id="forme"><rect x="8" y="8" width="240" height="240" rx="58"/></clipPath>
+  <circle cx="40" cy="30" r="190" fill="url(#halo)" clip-path="url(#forme)"/>
+  <circle cx="186" cy="70" r="26" fill="url(#soleil)"/>
+  <g fill="none" stroke="#ffffff" stroke-width="17" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M50 130 128 64l78 66"/>
+    <path d="M74 116v74a12 12 0 0 0 12 12h84a12 12 0 0 0 12-12v-74"/>
+  </g>
+  <path fill="#ffd36b" d="M128 186c-4 0-34-19-34-41 0-11 8-19 18-19 7 0 12 4 16 10 4-6 9-10 16-10 10 0 18 8 18 19 0 22-30 41-34 41z"/>
+</svg>

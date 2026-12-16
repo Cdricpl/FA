@@ -9,7 +9,7 @@ Tout reste sur votre ordinateur : aucune connexion internet, aucun compte.
 ## Installation
 
 1. Ouvrez la page **[Releases](../../releases)** du dépôt.
-2. Téléchargez **`Gestion-des-dossiers-1.22.0-installateur.exe`**.
+2. Téléchargez **`Gestion-des-dossiers-1.23.0-installateur.exe`**.
 3. Double-cliquez et suivez l'assistant.
 
 L'installation se fait **pour votre compte utilisateur : aucun droit administrateur
@@ -28,32 +28,47 @@ directement, y compris depuis une clé USB.
 ## Les écrans
 
 L'ensemble reprend **les couleurs du logo du Service Familles d'Accueil** : le prune du
-mot « Service » pour les boutons, les liens, la sélection et les titres ; un fond crème et
-une barre latérale abricot très pâle, tirés du toit et du soleil ; le gris de « Familles
-d'Accueil » pour les textes secondaires.
+mot « Service » pour les boutons, les liens, l'onglet actif et la carte mise en avant ;
+le jaune et l'orange du toit et du soleil pour réchauffer le fond et les ornements ; le
+gris de « Familles d'Accueil » pour les textes secondaires.
+
+**Le logo du programme** : une maison blanche au cœur jaune, sous le soleil orange, sur une
+tuile prune. On le retrouve dans la barre latérale, la barre des tâches, le menu Démarrer
+et le raccourci du bureau.
+
+Le style est celui d'un tableau de bord : des **cartes blanches arrondies** posées sur un
+fond à peine teinté, une **barre latérale en carte** dont l'onglet actif est une pastille
+prune, de **gros chiffres** et des **pastilles** (« 3 en retard », « 1 cette semaine »).
 
 Le **rouge**, l'**orange** et le **vert** sont réservés à l'état des dossiers — en
 retard, bientôt, en ordre — et n'apparaissent que là : une couleur qui attire l'œil veut
 toujours dire qu'il y a quelque chose à faire. La couleur accompagne toujours un mot
 (« À réclamer », « en retard ») : elle ne porte jamais l'information toute seule.
 
-Pas de décor : ni icônes dans les titres, ni pastilles d'initiales, ni bandes de couleur,
-ni phrases d'explication sous chaque bloc. La police est celle de Windows. Le programme
-suit aussi le **thème sombre** de Windows.
+La police est celle de Windows. Le programme suit aussi le **thème sombre** de Windows.
 
 Chaque écran suit le même ordre : le **titre**, puis **la barre de ce qui agit sur
 l'écran** (filtres, recherche, boutons), puis le contenu. Un filtre se trouve toujours
 juste au-dessus de ce qu'il filtre.
 
 ### Accueil
-**Tout tient sur un écran, sans avoir à faire défiler.** Le titre est **la date du jour**.
-En dessous, une barre de quatre chiffres — rapports à préparer, tâches à faire,
-notifications à réclamer, rencontres à venir ; un chiffre en rouge signale un retard.
-**Un clic ouvre l'écran déjà filtré sur ce que le chiffre annonce** : « 8 notifications à
-réclamer » ouvre l'onglet Enfants sur ces huit dossiers seulement. Puis trois panneaux :
-les **tâches du jour**, les **rapports à rendre** — avec leur retard éventuel et la case
-à cocher quand c'est envoyé — et les **rencontres à venir**. Chaque panneau s'arrête à
-quatre lignes.
+**Tout tient sur un écran, sans avoir à faire défiler.** En haut, **« Bonjour Cédric »** et
+la date du jour ; à droite, l'état de l'enregistrement et vos initiales.
+
+Puis **six gestes à un clic** : *Nouvel enfant*, *Nouveau droit de visite*, *Nouvelle
+rencontre*, *Plusieurs dates*, *Nouvelle tâche*, *Exporter les notes*. Quand il faut
+choisir l'enfant ou le droit de visite, la fenêtre le demande.
+
+En dessous, **quatre cartes de chiffres** — rapports à préparer, tâches à faire,
+notifications à réclamer, rencontres à venir — chacune avec une pastille (« 14 en retard »,
+« 1 cette semaine ») ; la carte des notifications montre une **jauge** des dossiers en
+ordre. **Un clic ouvre l'écran déjà filtré sur ce que le chiffre annonce** : « 8
+notifications à réclamer » ouvre l'onglet Enfants sur ces huit dossiers seulement.
+
+Enfin trois cartes : les **tâches du jour**, les **rapports à rendre** — avec leur retard
+éventuel et la case à cocher quand c'est envoyé — et, sur fond prune, les **rencontres à
+venir**, chaque date dans un petit calendrier. Chaque carte s'arrête à quatre lignes ; la
+flèche en haut à droite ouvre l'onglet complet.
 
 Dans les rencontres à venir, **un clic sur un nom ouvre le dossier de l'enfant** dans les
 droits de visite. La ligne « *2 rencontres passées sans compte rendu* », quand il y en a,
